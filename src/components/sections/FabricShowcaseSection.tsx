@@ -14,8 +14,8 @@ import { SectionLabel } from "../ui/SectionLabel";
 import { EditableImage } from "../ui/EditableImage";
 import { Button } from "../ui/Button";
 import { EASE_OUT_EXPO } from "../../lib/motion";
-import { showcaseSwatches } from "../../data/products";
 import { scrollToSection } from "../../lib/utils";
+import { useSiteContent } from "../../features/content/SiteContentProvider";
 import type { ShowcaseSwatch } from "../../types";
 
 /* Leading inset that aligns the rail with the page container. */
@@ -40,9 +40,11 @@ function isLightHex(hex: string): boolean {
 function ShowcaseCard({
   swatch,
   index,
+  total,
 }: {
   swatch: ShowcaseSwatch;
   index: number;
+  total: number;
 }) {
   return (
     <article className="group relative h-[26rem] w-[20rem] shrink-0 overflow-hidden rounded-xl border border-paper/10 bg-night-raised shadow-panel transition-transform duration-300 hover:-translate-y-1.5 sm:h-[28rem] sm:w-[23rem]">
@@ -82,7 +84,7 @@ function ShowcaseCard({
 
       {/* Counter */}
       <span className="absolute right-4 top-4 rounded-full border border-paper/15 bg-night/50 px-3 py-1 font-display text-[0.65rem] font-bold tabular-nums tracking-[0.22em] text-mist backdrop-blur-sm">
-        {pad(index + 1)} / {pad(showcaseSwatches.length)}
+        {pad(index + 1)} / {pad(total)}
       </span>
 
       {/* Copy */}
@@ -108,7 +110,7 @@ function ShowcaseCard({
 
 /* ── Progress rail: index left · line centre · total right ─────────── */
 
-function ProgressRail({ progress }: { progress: MotionValue<number> }) {
+function ProgressRail({ progress, total }: { progress: MotionValue<number>; total: number }) {
   const fillWidth = useTransform(progress, [0, 1], ["0%", "100%"]);
   const markerLeft = useTransform(
     progress,
@@ -118,8 +120,8 @@ function ProgressRail({ progress }: { progress: MotionValue<number> }) {
   const chapter = useTransform(progress, (value: number) =>
     pad(
       Math.min(
-        showcaseSwatches.length,
-        Math.max(1, Math.round(value * (showcaseSwatches.length - 1)) + 1)
+        total,
+        Math.max(1, Math.round(value * (total - 1)) + 1)
       )
     )
   );
@@ -143,7 +145,7 @@ function ProgressRail({ progress }: { progress: MotionValue<number> }) {
         </motion.span>
       </div>
       <div className="text-sm font-semibold tabular-nums text-mist">
-        {pad(showcaseSwatches.length)}
+        {pad(total)}
       </div>
     </div>
   );
@@ -152,6 +154,8 @@ function ProgressRail({ progress }: { progress: MotionValue<number> }) {
 /* ── Section: vertical page scroll → horizontal card translate ─────── */
 
 export function FabricShowcaseSection() {
+  const { content } = useSiteContent();
+  const showcaseSwatches = content.showcaseSwatches;
   const reduceMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches
@@ -262,6 +266,7 @@ export function FabricShowcaseSection() {
                   key={swatch.id}
                   swatch={swatch}
                   index={index}
+                  total={showcaseSwatches.length}
                 />
               ))}
               {/* Exit spacer so the final card clears the right edge */}
@@ -272,7 +277,7 @@ export function FabricShowcaseSection() {
             <div
               className={`relative mt-10 max-w-3xl ${STAGE_INSET} pr-8 [@media(max-height:800px)]:mt-6`}
             >
-              <ProgressRail progress={smoothProgress} />
+              <ProgressRail progress={smoothProgress} total={showcaseSwatches.length} />
             </div>
           </div>
         </div>

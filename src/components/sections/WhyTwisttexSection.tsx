@@ -42,7 +42,7 @@ export function WhyTwisttexSection() {
                   {point.index}
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl font-medium tracking-tight sm:text-[1.7rem]">
+                  <h3 className="font-display text-3xl leading-tight font-medium tracking-tight sm:text-4xl">
                     {point.title}
                   </h3>
                   <p className="mt-2.5 max-w-xl leading-relaxed text-ink/65">

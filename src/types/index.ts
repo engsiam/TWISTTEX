@@ -29,6 +29,18 @@ export interface FabricCategory {
   certifications?: string[];
 }
 
+export interface FabricDetailGroup {
+  title: string;
+  items: string[];
+  future?: boolean;
+}
+
+export interface FabricDetailList {
+  id: string;
+  title: string;
+  groups: FabricDetailGroup[];
+}
+
 export interface ShowcaseSwatch {
   id: string;
   title: string;
@@ -84,6 +96,9 @@ export interface EnquiryFormData {
   phone: string;
   country: string;
   category: string;
+  mcq: string;
+  moq: string;
+  quantityUnit: "" | "kg" | "yards";
   message: string;
 }
 

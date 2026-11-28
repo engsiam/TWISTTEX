@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
 import { SwatchVisual } from "../ui/SwatchVisual";
 import { fadeUp, VIEWPORT } from "../../lib/motion";
-import { fabricCategories } from "../../data/products";
+import { fabricDetailLists } from "../../data/products";
 import { cn } from "../../lib/utils";
+import { useSiteContent } from "../../features/content/SiteContentProvider";
 
 function Tag({ label, soon }: { label: string; soon?: boolean }) {
   return (
@@ -28,6 +29,8 @@ function Tag({ label, soon }: { label: string; soon?: boolean }) {
 }
 
 export function FabricCategoriesSection() {
+  const { content } = useSiteContent();
+
   return (
     <section
       id="fabrics"
@@ -52,13 +55,13 @@ export function FabricCategoriesSection() {
             viewport={VIEWPORT}
             className="max-w-sm text-sm leading-relaxed text-ink/65 lg:pb-2 lg:text-right"
           >
-            Eight sourcing lines, one standard. Every construction is developed and
+            Nine sourcing lines, one standard. Every construction is developed and
             approved against a reference before bulk production begins.
           </motion.p>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-12 lg:gap-6">
-          {fabricCategories.map((category) => {
+          {content.fabricCategories.map((category) => {
             const isCompact = category.id === "custom";
             return (
               <motion.article
@@ -133,6 +136,47 @@ export function FabricCategoriesSection() {
             );
           })}
         </div>
+
+        <section aria-labelledby="fabric-breakdown-heading" className="mt-14 border-t border-ink/15 pt-8">
+          <div className="max-w-2xl">
+            <h3 id="fabric-breakdown-heading" className="font-display text-2xl font-medium tracking-tight sm:text-3xl">
+              Full fabric breakdown
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink/65">
+              Explore constructions, finishes and fibre options by range. Wool and animal-fibre fabrics are future capability, not current offer.
+            </p>
+          </div>
+
+          <div className="mt-6 divide-y divide-ink/15 border-y border-ink/15">
+            {fabricDetailLists.map((list) => (
+              <details key={list.id} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-1 font-display text-lg font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay">
+                  <span>{list.title}</span>
+                  <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-clay transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="grid gap-x-8 gap-y-6 pb-2 pt-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {list.groups.map((group) => (
+                    <div key={group.title}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-clay-deep">
+                          {group.title}
+                        </h4>
+                        {"future" in group && group.future && (
+                          <span className="rounded-full border border-dashed border-clay/50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-clay-deep">
+                            Future
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/70">
+                        {group.items.join(" · ")}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
       </Container>
     </section>
   );

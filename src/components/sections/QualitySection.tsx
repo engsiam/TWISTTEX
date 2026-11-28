@@ -1,11 +1,14 @@
+import { useState } from "react";
 import { Check } from "lucide-react";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
+import { SectionLabel } from "../ui/SectionLabel";
 import { RevealGroup, RevealItem } from "../ui/Reveal";
 import { EditableImage } from "../ui/EditableImage";
 import { Parallax } from "../ui/Parallax";
 import { qualityPractices } from "../../data/capabilities";
-import { certifications } from "../../data/trade";
+import type { CertificationMark } from "../../data/trade";
+import { useSiteContent } from "../../features/content/SiteContentProvider";
 
 const inspectionChecklist = [
   "Construction & weight vs. approved standard",
@@ -14,7 +17,27 @@ const inspectionChecklist = [
   "Width, handfeel and finish conformity",
 ];
 
+function CertificationLogo({ mark }: { mark: CertificationMark }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  if (!mark.logoSrc || imageFailed) return null;
+
+  return (
+    <img
+      src={mark.logoSrc}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      onError={() => setImageFailed(true)}
+      width={64}
+      height={64}
+      className="size-14 object-contain sm:size-16"
+    />
+  );
+}
+
 export function QualitySection() {
+  const { content } = useSiteContent();
   return (
     <section
       id="quality"
@@ -49,22 +72,6 @@ export function QualitySection() {
                 </RevealItem>
               ))}
             </RevealGroup>
-
-            <RevealItem className="mt-10 inline-flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-clay/50 bg-clay/5 px-5 py-3">
-              <span className="text-xs font-semibold tracking-wide text-clay-deep">
-                Certification & test documentation — available on request per programme:
-              </span>
-              <span className="flex flex-wrap gap-1.5">
-                {certifications.map((cert) => (
-                  <span
-                    key={cert}
-                    className="rounded bg-white px-2 py-0.5 text-[10px] font-bold tracking-wider text-ink shadow-sm ring-1 ring-ink/10"
-                  >
-                    {cert}
-                  </span>
-                ))}
-              </span>
-            </RevealItem>
           </div>
 
           <div className="lg:col-span-6">
@@ -119,6 +126,39 @@ export function QualitySection() {
           </div>
         </div>
       </Container>
+
+      {/* Full-width certification showcase */}
+      <div className="border-t border-ink/10 bg-parchment/55 py-16 sm:py-20">
+        <Container>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <div>
+              <SectionLabel>Compliance</SectionLabel>
+              <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+                Certification marks
+              </h3>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-ink/60 sm:text-right">
+              Documentation and test reports are available on request for each programme.
+            </p>
+          </div>
+
+          <RevealGroup className="mt-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 sm:gap-4">
+            {content.certifications.map((mark) => (
+              <RevealItem
+                key={mark.id}
+                className="certification-logo-tile flex min-h-32 flex-col items-center justify-center rounded-xl border border-ink/10 bg-white px-3 py-4 text-center shadow-sm sm:min-h-36 sm:px-5"
+              >
+                <div className="certification-logo-art flex h-16 w-full items-center justify-center sm:h-[4.5rem]">
+                  <CertificationLogo mark={mark} />
+                </div>
+                <span className="mt-2 text-[11px] font-semibold leading-snug text-ink/65">
+                  {mark.name}
+                </span>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Container>
+      </div>
     </section>
   );
 }

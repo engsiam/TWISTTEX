@@ -6,6 +6,11 @@ dist/
 dist-ssr/
 *.local
 
+# Temporary browser profiles and visual audit images
+/tmp/edge-*/
+/tmp/*.png
+/tmp/pdfs/*.png
+
 # Logs
 logs/
 *.log

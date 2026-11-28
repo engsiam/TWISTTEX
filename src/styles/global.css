@@ -64,6 +64,62 @@ body {
     );
 }
 
+@keyframes certification-logo-dance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  18% {
+    transform: translateY(-3px) rotate(-7deg);
+  }
+  36% {
+    transform: translateY(1px) rotate(6deg);
+  }
+  54% {
+    transform: translateY(-2px) rotate(-5deg);
+  }
+  72% {
+    transform: translateY(1px) rotate(4deg);
+  }
+  88% {
+    transform: translateY(-1px) rotate(-2deg);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .certification-logo-tile:hover .certification-logo-art {
+    animation: certification-logo-dance 650ms ease-in-out;
+  }
+}
+
+@keyframes buyer-logo-dance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translateY(-4px) rotate(-8deg) scale(1.1);
+  }
+  36% {
+    transform: translateY(1px) rotate(7deg) scale(1.08);
+  }
+  54% {
+    transform: translateY(-3px) rotate(-6deg) scale(1.1);
+  }
+  72% {
+    transform: translateY(1px) rotate(4deg) scale(1.06);
+  }
+  88% {
+    transform: translateY(-1px) rotate(-2deg) scale(1.03);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .buyer-logo-tile:hover .buyer-logo-art {
+    animation: buyer-logo-dance 700ms ease-in-out;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

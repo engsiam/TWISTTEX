@@ -7,6 +7,7 @@ export const ENQUIRY_LIMITS = {
   phone: { max: 20 },
   country: { max: 56 },
   category: { max: 80 },
+  quantity: { maxDigits: 12 },
   message: { min: 20, max: 2000 },
 } as const;
 
@@ -24,6 +25,9 @@ export function validateEnquiry(data: EnquiryFormData): EnquiryFormErrors {
   const phone = data.phone.trim();
   const country = data.country.trim();
   const category = data.category.trim();
+  const mcq = data.mcq.trim();
+  const moq = data.moq.trim();
+  const quantityUnit = data.quantityUnit.trim();
   const message = data.message.trim();
 
   if (name.length < ENQUIRY_LIMITS.name.min) {
@@ -67,6 +71,23 @@ export function validateEnquiry(data: EnquiryFormData): EnquiryFormErrors {
     errors.category = "Invalid category selection.";
   }
 
+  const quantityPattern = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/;
+  for (const [field, value] of [["mcq", mcq], ["moq", moq]] as const) {
+    const digits = value.replace(/,/g, "");
+    if (
+      value &&
+      (!quantityPattern.test(value) ||
+        digits.length > ENQUIRY_LIMITS.quantity.maxDigits ||
+        Number(digits) < 1)
+    ) {
+      errors[field] = "Enter a positive whole quantity, such as 1,000.";
+    }
+  }
+
+  if ((mcq || moq) && quantityUnit !== "kg" && quantityUnit !== "yards") {
+    errors.quantityUnit = "Choose kilograms or yards for the quantities.";
+  }
+
   if (message.length < ENQUIRY_LIMITS.message.min) {
     errors.message = `Please describe your requirement in at least ${ENQUIRY_LIMITS.message.min} characters.`;
   } else if (message.length > ENQUIRY_LIMITS.message.max) {
@@ -86,6 +107,9 @@ export function sanitizeEnquiry(data: EnquiryFormData): EnquiryFormData {
     phone: data.phone.trim(),
     country: data.country.trim(),
     category: data.category.trim(),
+    mcq: data.mcq.trim().replace(/,/g, ""),
+    moq: data.moq.trim().replace(/,/g, ""),
+    quantityUnit: data.quantityUnit,
     message: data.message.trim(),
   };
 }

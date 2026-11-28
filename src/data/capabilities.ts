@@ -56,42 +56,42 @@ export const whyPoints: WhyPoint[] = [
     index: "01",
     title: "Quality-conscious sourcing",
     description:
-      "We select mills and suppliers to match your construction, weight and finish targets — not whatever is easiest to ship.",
+      "Mills chosen to meet your construction, weight and finish targets.",
   },
   {
     id: "communication",
     index: "02",
     title: "Reliable communication",
     description:
-      "One accountable point of contact, structured updates, and answers that arrive before you have to chase them.",
+      "One contact. Clear updates. Answers before you have to ask.",
   },
   {
     id: "consistency",
     index: "03",
     title: "Consistent supply",
     description:
-      "Approved references are locked and repeated. Re-orders match the sample you signed off on.",
+      "Repeat orders follow the approved sample and standard.",
   },
   {
     id: "development",
     index: "04",
     title: "Responsive development",
     description:
-      "New constructions, matches-to-standard and counter-samples move quickly, with clear feedback at each round.",
+      "Fast sampling with clear feedback at every round.",
   },
   {
     id: "flexibility",
     index: "05",
     title: "Flexible sourcing",
     description:
-      "From focused category programmes to mixed-category requirements, we shape supply around the buyer — not the other way around.",
+      "Sourcing shaped around your categories and programme.",
   },
   {
     id: "partnership",
     index: "06",
     title: "Long-term partnership",
     description:
-      "We build for repeat business: transparent costing, dependable timelines and shared quality standards season after season.",
+      "Transparent costs and dependable standards, season after season.",
   },
 ];
 

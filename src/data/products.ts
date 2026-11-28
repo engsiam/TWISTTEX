@@ -1,8 +1,7 @@
 ﻿import type { FabricCategory, ShowcaseSwatch } from "../types";
 
 /**
- * Simplified buyer-facing sourcing index (per PDF 1):
- * 8 top-level cards with one-line tag outlines — not a textile textbook.
+ * Buyer-facing sourcing index with nine top-level cards and scannable tags.
  * Wool / animal fibres are marked as future capability, not current offer.
  */
 
@@ -11,42 +10,41 @@ export const fabricCategories: FabricCategory[] = [
     id: "woven",
     title: "01 — Woven",
     description:
-      "Shirtings, bottom-weights and structured wovens developed to spec — construction, weight, finish and colour held to reference.",
+      "Plain weaves, twills, denim, satin, fashion cloth and utility weights — developed to your construction, weight and finish targets.",
     pattern: "plain",
     palette: { base: "#EAE2CF", warp: "#F6F1E3", weft: "#D9CDB2" },
     span: "sm:col-span-2 lg:col-span-7",
     aspect: "aspect-[16/10]",
     tags: [
-      "Cotton",
-      "Linen",
+      "Poplin & plain weave",
+      "Twill & gabardine",
       "Denim",
-      "Polyester",
-      "Viscose",
-      "Nylon",
-      "Blends",
-      "Fancy Wovens",
+      "Satin & sateen",
+      "Dobby & jacquard",
+      "Linen & flax",
+      "Cotton & blends",
+      "Lightweight to utility",
     ],
-    futureTags: ["Wool"],
   },
   {
     id: "knit",
     title: "02 — Knit",
     description:
-      "Jersey to performance knits, balanced for shrinkage, spirality and GSM consistency across re-orders.",
+      "Single jersey, double knits, ribs, piqué, fleece, terry, mesh and performance fabrics. Premium cotton options include combed, compact, mercerized, Pima, Supima, organic and Egyptian.",
     pattern: "knit",
     palette: { base: "#C6C0B2", warp: "#D6D1C4", weft: "#ABA393" },
     span: "sm:col-span-2 lg:col-span-5 lg:-mt-10",
-    aspect: "aspect-[4/5] sm:aspect-[16/9] lg:aspect-auto lg:h-full",
+    aspect: "aspect-[4/5] sm:aspect-[4/5] lg:aspect-auto lg:h-full",
     tags: [
-      "Jersey",
-      "Rib",
-      "Interlock",
+      "Single jersey",
+      "Double knits",
+      "Rib & interlock",
       "Piqué",
-      "Fleece",
-      "French Terry",
-      "Mesh",
-      "Jacquard",
-      "Performance",
+      "Fleece & French terry",
+      "Mesh & performance",
+      "Ponte & scuba",
+      "Pointelle & waffle",
+      "Premium cotton",
     ],
   },
   {
@@ -79,7 +77,7 @@ export const fabricCategories: FabricCategory[] = [
     span: "sm:col-span-2 lg:col-span-7",
     aspect: "aspect-[16/10]",
     tags: ["Cotton", "Linen", "Hemp", "Ramie"],
-    futureTags: ["Wool", "Silk"],
+    futureTags: ["Wool & wool blends", "Cashmere · Alpaca · Mohair", "Silk"],
   },
   {
     id: "manmade",
@@ -144,16 +142,87 @@ export const fabricCategories: FabricCategory[] = [
     badge: "We also do",
   },
   {
-    id: "custom",
-    title: "08 — Custom Development",
+    id: "fancy",
+    title: "08 — Fancy & Fashion Fabrics",
     description:
-      "Custom composition · Custom GSM · Custom construction · Custom finish · Custom colour — send a swatch or tech pack and we build to it.",
+      "Decorative fabrics and statement finishes, developed around your design reference.",
+    pattern: "herringbone",
+    palette: { base: "#8B7770", warp: "#B49A8A", weft: "#66544F" },
+    span: "sm:col-span-2 lg:col-span-7",
+    aspect: "aspect-[16/10]",
+    tags: [
+      "Embroidery bases",
+      "Metallic",
+      "Sequin",
+      "Lurex",
+      "Bouclé",
+      "Chenille",
+      "Burnout",
+    ],
+  },
+  {
+    id: "custom",
+    title: "09 — Custom Development",
+    description:
+      "Custom composition, GSM, construction, finish and colour — share a swatch or tech pack to get started.",
     pattern: "herringbone",
     palette: { base: "#B0562F", warp: "#C26940", weft: "#8F4523" },
-    span: "lg:col-span-12",
+    span: "sm:col-span-2 lg:col-span-5",
     aspect: "lg:min-h-[12rem]",
-    tags: [],
+    tags: ["Custom Composition", "Custom GSM", "Custom Construction", "Custom Finish", "Custom Colour"],
     badge: "One line",
+  },
+];
+
+/** Full fabric breakdown from the meeting review, shown on demand below the cards. */
+export const fabricDetailLists: import("../types").FabricDetailList[] = [
+  {
+    id: "woven-details",
+    title: "Woven fabrics",
+    groups: [
+      { title: "Basic, plain and lightweight", items: ["Basic", "Smooth finish", "Poplin", "Plain weave", "Broadcloth", "Cambric", "Lawn", "Voile", "Muslin", "Calico", "Chiffon", "Georgette", "Organza", "Taffeta"] },
+      { title: "Twill and denim", items: ["Twill", "Gabardine", "Drill", "Chino", "Herringbone", "Broken twill", "Rigid denim", "Stretch denim", "Comfort denim", "Raw denim", "Ecru denim", "Black denim", "Colored denim", "Recycled denim"] },
+      { title: "Satin and textured weaves", items: ["Satin", "Sateen", "Charmeuse", "Duchesse satin", "Dobby", "Jacquard", "Seersucker", "Slub", "Crepe", "Ottoman", "Corduroy", "Ribbed cloth"] },
+      { title: "Heavy and utility", items: ["Canvas", "Duck", "Oxford", "Ripstop", "Workwear"] },
+      { title: "Fibres and blends", items: ["100% compositions", "Linen", "L/C", "L/V", "L/R", "L/P", "Hemp", "H/C", "Ramie", "Flax blends", "Lyocell / TENCEL™", "Modal", "Acrylic", "Rayon", "Cupro", "Bamboo viscose", "Acetate", "Nylon / spandex", "Recycled nylon", "Woven nylon", "Taslan"] },
+    ],
+  },
+  {
+    id: "knit-details",
+    title: "Knitted fabrics",
+    groups: [
+      { title: "Single jersey", items: ["Fashion cotton", "Slub", "Compact", "Stretch", "Melange"] },
+      { title: "Double knits and ribs", items: ["Interlock", "Ponte", "Double knit", "Scuba", "1×1 rib", "2×2 rib", "3×3 rib", "Fine rib", "Heavy rib"] },
+      { title: "Piqué, fleece and terry", items: ["Basic piqué", "Honeycomb piqué", "Stretch piqué", "2-end fleece", "3-end fleece", "Brushed fleece", "Unbrushed fleece", "French terry", "Loopback", "Towelling", "Jacquard terry"] },
+      { title: "Mesh and fashion knits", items: ["Mesh", "Birdseye", "Spacer", "Power mesh", "Sports mesh", "Jacquard", "Pointelle", "Waffle", "Ottoman knit", "Bouclé knit"] },
+      { title: "Premium and special cotton", items: ["Combed", "Compact", "Mercerized", "Slub", "Pima cotton", "Supima cotton", "Organic cotton", "Egyptian cotton"] },
+      { title: "Fibres and blends", items: ["Lyocell / TENCEL™", "Modal", "Acrylic", "Rayon", "Cupro", "Bamboo viscose", "Acetate", "Nylon / spandex", "Recycled nylon", "Nylon knit"] },
+    ],
+  },
+  {
+    id: "performance-details",
+    title: "Functional and performance fabrics",
+    groups: [
+      { title: "Moisture and movement", items: ["Moisture wicking", "Quick dry", "Breathable", "Stretch", "4-way stretch", "Anti-odor", "Antibacterial", "UV protection"] },
+      { title: "Protection", items: ["Waterproof", "Water repellent", "Windproof", "Flame resistant", "Anti-static", "Abrasion resistant", "Cut resistant"] },
+      { title: "Outdoor constructions", items: ["Softshell", "Hardshell", "Membrane fabric", "Bonded fabric", "Laminated fabric", "Insulated fabric"] },
+    ],
+  },
+  {
+    id: "fancy-details",
+    title: "Fancy and fashion fabrics",
+    groups: [{ title: "Decorative constructions", items: ["Embroidery base", "Metallic", "Sequin", "Lurex", "Bouclé", "Chenille", "Burnout"] }],
+  },
+  {
+    id: "future-fibres",
+    title: "Future capability",
+    groups: [
+      {
+        title: "Wool and animal-fibre fabrics",
+        items: ["Wool suiting", "Wool twill", "Wool melton", "Wool flannel", "Wool crepe", "Wool jacquard", "Wool / polyester", "Wool / viscose", "Wool / nylon", "Wool / cashmere", "Cashmere", "Alpaca", "Mohair", "Silk", "Silk blends"],
+        future: true,
+      },
+    ],
   },
 ];
 
