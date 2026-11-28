@@ -18,3 +18,29 @@ automatically (procedural weave shows until the file exists):
 
 Guidelines: JPG, sRGB, ~1600px longest edge, quality 70–80.
 No code change needed after adding files.
+
+## Change copy and logo slots
+
+- Fabric names, notes, tags and photo paths: `src/data/products.ts`
+- Buyer names and optional `logoSrc` paths, payment terms, logistics stages and certification marks: `src/data/trade.ts`
+- Company and contact details: `src/data/company.ts`
+- Section copy and buyer commitments: `src/data/capabilities.ts`
+
+To add a certification logo, put its SVG or PNG in `public/images/` and set
+`logoSrc` on that mark in `src/data/trade.ts`. Add or remove marks in the same
+`certifications` array. Buyer logos live in `buyer-logos/` and are mapped to
+the buyer names in `src/data/trade.ts`. Testimonial assets were not included,
+so no quotes have been invented.
+
+## Local content editor
+
+Open the preview with `?edit=1` in the URL to show the content editor. It can
+update the hero and fabric category copy, image paths, showcase labels,
+sample MOQ/MCQ reference, logistics route copy, certification marks, buyer
+logos, testimonials, and the WhatsApp link.
+
+Edits are saved in that browser's local storage and can be exported or imported
+as `twisttex-site-content.json`. They do not update the deployed site or other
+visitors. Publishing shared changes still requires applying the exported
+content to the site and deploying it. The editor has no login and is a local
+preview tool, not a hosted CMS.

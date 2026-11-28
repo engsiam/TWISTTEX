@@ -23,7 +23,7 @@ export function Header() {
           : "border-b border-transparent bg-transparent text-paper"
       )}
     >
-      <div className="mx-auto flex h-20 w-full max-w-[76rem] items-center justify-between px-5 sm:h-24 sm:px-8">
+      <div className="relative mx-auto flex h-20 w-full max-w-[76rem] items-center justify-between px-5 sm:h-24 sm:px-8">
         <Logo tone={solid ? "dark" : "light"} />
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
@@ -52,13 +52,13 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="mr-12 flex items-center gap-3 sm:mr-14 lg:mr-0">
           <button
             type="button"
             onClick={() => scrollToSection("contact")}
             tabIndex={mobileNavOpen ? -1 : undefined}
             className={cn(
-              "rounded-full bg-clay px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper transition-all duration-300 hover:bg-clay-deep md:inline-flex",
+              "hidden rounded-full bg-clay px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper transition-all duration-300 hover:bg-clay-deep sm:inline-flex",
               mobileNavOpen ? "pointer-events-none opacity-0" : "opacity-100"
             )}
           >
@@ -73,7 +73,7 @@ export function Header() {
             aria-controls="mobile-nav-overlay"
             aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
             className={cn(
-              "relative z-[90] flex size-9 items-center justify-center rounded-lg border transition-colors duration-300 sm:size-10 sm:rounded-xl lg:hidden",
+              "absolute right-5 top-1/2 z-[90] flex size-9 -translate-y-1/2 items-center justify-center rounded-lg border transition-colors duration-300 sm:right-8 sm:size-10 sm:rounded-xl lg:hidden",
               mobileNavOpen
                 ? "border-paper/25 bg-paper/10 text-paper backdrop-blur-sm"
                 : solid

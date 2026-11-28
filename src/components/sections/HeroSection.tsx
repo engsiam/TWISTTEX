@@ -6,8 +6,10 @@ import { EditableImage } from "../ui/EditableImage";
 import { Container } from "../ui/Container";
 import { EASE_OUT_EXPO, staggerParent } from "../../lib/motion";
 import { scrollToSection } from "../../lib/utils";
+import { useSiteContent } from "../../features/content/SiteContentProvider";
 
 export function HeroSection() {
+  const { content } = useSiteContent();
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -16,6 +18,7 @@ export function HeroSection() {
   });
   const visualY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 90]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 50]);
+  const titleLines = content.heroTitle.split(/\r?\n/).filter(Boolean);
 
   return (
     <section
@@ -35,7 +38,7 @@ export function HeroSection() {
             variants={staggerParent(0.11)}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <motion.div variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
               <SectionLabel tone="dark">Fabric Sourcing & Development</SectionLabel>
@@ -50,13 +53,16 @@ export function HeroSection() {
                   transition: { duration: 0.9, ease: EASE_OUT_EXPO },
                 },
               }}
-              className="mt-7 font-display text-[2.85rem] leading-[1.04] font-medium tracking-tight text-balance sm:text-6xl xl:text-[4.6rem]"
+              className="mt-7 w-full max-w-full font-display text-[clamp(2.1rem,10.2vw,2.85rem)] leading-[1.04] font-medium tracking-tight text-balance sm:text-6xl xl:text-[4.6rem]"
             >
-              Premium fabrics.
-              <br />
-              Reliable sourcing.
-              <br />
-              <span className="italic text-clay-soft">Global partnerships.</span>
+              {titleLines.map((line, index) => (
+                <span
+                  key={`${line}-${index}`}
+                  className={index === titleLines.length - 1 ? "block italic text-clay-soft" : "block"}
+                >
+                  {line}
+                </span>
+              ))}
             </motion.h1>
 
             <motion.p
@@ -68,11 +74,9 @@ export function HeroSection() {
                   transition: { duration: 0.8, ease: EASE_OUT_EXPO },
                 },
               }}
-              className="mt-7 max-w-xl text-base leading-relaxed text-mist sm:text-lg"
+              className="mt-7 w-full max-w-[calc(100vw-2.5rem)] whitespace-normal break-words text-base leading-relaxed text-mist sm:max-w-xl sm:text-lg"
             >
-              Twisttex International sources, develops and inspects fabrics for apparel
-              businesses that refuse to compromise on quality — from first swatch to
-              final shipment.
+              {content.heroDescription}
             </motion.p>
 
             <motion.div
@@ -106,7 +110,7 @@ export function HeroSection() {
                 /public/images/hero-*.jpg exists, weave fallback otherwise */}
             <div className="absolute left-0 top-6 w-[58%] rotate-[-5deg] overflow-hidden rounded-lg shadow-panel ring-1 ring-paper/15">
               <EditableImage
-                src="/images/hero-denim.jpg"
+                src={content.heroImages.denim}
                 alt="Denim fabric close-up"
                 pattern="twill"
                 palette={{ base: "#33475E", warp: "#42586F", weft: "#232F3E" }}
@@ -116,7 +120,7 @@ export function HeroSection() {
             </div>
             <div className="absolute right-[2%] top-0 w-[52%] rotate-[3deg] overflow-hidden rounded-lg shadow-panel ring-1 ring-paper/15">
               <EditableImage
-                src="/images/hero-linen.jpg"
+                src={content.heroImages.linen}
                 alt="Linen fabric texture"
                 pattern="basket"
                 palette={{ base: "#E0D2B4", warp: "#EEE2C8", weft: "#CDBA92" }}
@@ -126,7 +130,7 @@ export function HeroSection() {
             </div>
             <div className="absolute bottom-0 left-[16%] w-[56%] rotate-[-2deg] overflow-hidden rounded-lg shadow-panel ring-1 ring-paper/15">
               <EditableImage
-                src="/images/hero-fabric.jpg"
+                src={content.heroImages.fabric}
                 alt="Close-up of sourced fabric"
                 pattern="herringbone"
                 palette={{ base: "#B0562F", warp: "#C26940", weft: "#8F4523" }}

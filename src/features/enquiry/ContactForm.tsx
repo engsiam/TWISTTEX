@@ -21,6 +21,9 @@ const EMPTY_FORM: EnquiryFormData = {
   phone: "",
   country: "",
   category: "",
+  mcq: "",
+  moq: "",
+  quantityUnit: "",
   message: "",
 };
 
@@ -105,12 +108,15 @@ export function ContactForm() {
       phone: true,
       country: true,
       category: true,
+      mcq: true,
+      moq: true,
+      quantityUnit: true,
       message: true,
     });
     if (Object.keys(nextErrors).length > 0) {
       // Move focus to the first invalid field for keyboard users.
       const firstInvalid = (
-        ["name", "email", "phone", "category", "message"] as Array<
+        ["name", "email", "phone", "category", "mcq", "moq", "quantityUnit", "message"] as Array<
           keyof EnquiryFormData
         >
       ).find((field) => nextErrors[field]);
@@ -121,6 +127,8 @@ export function ContactForm() {
               ? "enquiry-message"
               : firstInvalid === "category"
                 ? "enquiry-category"
+                : firstInvalid === "quantityUnit"
+                  ? "enquiry-quantity-unit"
                 : `enquiry-${firstInvalid}`,
           )
           ?.focus({ preventScroll: false });
@@ -316,6 +324,78 @@ export function ContactForm() {
             <option value="Other / Multiple">Other / Multiple</option>
           </select>
           <FieldError id="enquiry-category-error" message={visibleErrors.category} />
+        </div>
+
+        <div className="sm:col-span-2">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="enquiry-mcq" className={labelClasses}>
+                MCQ <span className="font-normal text-ink/50">(minimum colour quantity)</span>
+              </label>
+              <input
+                id="enquiry-mcq"
+                name="mcq"
+                type="text"
+                inputMode="numeric"
+                maxLength={15}
+                value={form.mcq}
+                onChange={(event) => setField("mcq")(event.target.value)}
+                onBlur={handleBlur("mcq")}
+                aria-invalid={Boolean(visibleErrors.mcq)}
+                aria-describedby={visibleErrors.mcq ? "enquiry-mcq-error" : "enquiry-quantity-hint"}
+                placeholder="e.g. 1,000"
+                className={inputClasses}
+              />
+              <FieldError id="enquiry-mcq-error" message={visibleErrors.mcq} />
+            </div>
+
+            <div>
+              <label htmlFor="enquiry-moq" className={labelClasses}>
+                MOQ <span className="font-normal text-ink/50">(minimum order quantity)</span>
+              </label>
+              <input
+                id="enquiry-moq"
+                name="moq"
+                type="text"
+                inputMode="numeric"
+                maxLength={15}
+                value={form.moq}
+                onChange={(event) => setField("moq")(event.target.value)}
+                onBlur={handleBlur("moq")}
+                aria-invalid={Boolean(visibleErrors.moq)}
+                aria-describedby={visibleErrors.moq ? "enquiry-moq-error" : "enquiry-quantity-hint"}
+                placeholder="e.g. 3,000"
+                className={inputClasses}
+              />
+              <FieldError id="enquiry-moq-error" message={visibleErrors.moq} />
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 sm:items-end">
+            <div>
+              <label htmlFor="enquiry-quantity-unit" className={labelClasses}>
+                Unit for MCQ and MOQ
+              </label>
+              <select
+                id="enquiry-quantity-unit"
+                name="quantityUnit"
+                value={form.quantityUnit}
+                onChange={(event) => setField("quantityUnit")(event.target.value)}
+                onBlur={handleBlur("quantityUnit")}
+                aria-invalid={Boolean(visibleErrors.quantityUnit)}
+                aria-describedby={visibleErrors.quantityUnit ? "enquiry-quantity-unit-error" : "enquiry-quantity-hint"}
+                className={`${inputClasses} ${form.quantityUnit ? "" : "text-ink/40"}`}
+              >
+                <option value="">Select kilograms or yards</option>
+                <option value="kg">Kilograms (kg)</option>
+                <option value="yards">Yards</option>
+              </select>
+              <FieldError id="enquiry-quantity-unit-error" message={visibleErrors.quantityUnit} />
+            </div>
+            <p id="enquiry-quantity-hint" className="pb-3 text-xs leading-relaxed text-ink/50">
+              Add MCQ, MOQ, or both. Use kilograms or yards for the quantities.
+            </p>
+          </div>
         </div>
 
         <div className="sm:col-span-2">

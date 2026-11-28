@@ -22,7 +22,7 @@ export function Footer() {
             <img
               src="/logo.png"
               alt="Twisttex International"
-              className="h-12 w-auto brightness-0 invert sm:h-14"
+              className="h-14 w-auto brightness-0 invert sm:h-16"
               width={200}
               height={56}
             />
