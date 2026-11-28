@@ -116,7 +116,14 @@ export function normalizeSiteContent(value: unknown): SiteContent {
         : undefined,
     };
   });
-  const importedCategories = importedCategoryItems.length ? importedCategoryItems : defaultContent.fabricCategories;
+  const hasOtherCategory = importedCategoryItems.some((item) => item.id === "other");
+  const otherCategoryDefault = defaultCategories.get("other");
+  const migratedCategoryItems = !hasOtherCategory && otherCategoryDefault
+    ? [...importedCategoryItems, otherCategoryDefault]
+    : importedCategoryItems;
+  const importedCategories = migratedCategoryItems.length
+    ? migratedCategoryItems
+    : defaultContent.fabricCategories;
   const defaultShowcase = new Map(defaultContent.showcaseSwatches.map((item) => [item.id, item]));
   const importedShowcaseItems = readList(value.showcaseSwatches, defaultContent.showcaseSwatches, (item) => {
     if (typeof item.id !== "string") return null;
