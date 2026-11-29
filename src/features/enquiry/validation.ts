@@ -14,7 +14,7 @@ export const ENQUIRY_LIMITS = {
 // Stricter than the previous /^\S+@\S+\.\S{2,}$/: rejects spaces,
 // consecutive dots, and over-long local/domain parts. Server must
 // re-validate — this is defense-in-depth for UX only.
-const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+export const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const PHONE_ALLOWED_PATTERN = /^[+]?[\d\s().-]{7,20}$/;
 
 export function validateEnquiry(data: EnquiryFormData): EnquiryFormErrors {

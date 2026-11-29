@@ -36,7 +36,7 @@ export function WhatsAppWidget() {
                 href={content.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1DA851]"
+                className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1DA851]"
               >
                 Message on WhatsApp
                 <ArrowUpRight className="size-4" aria-hidden="true" />

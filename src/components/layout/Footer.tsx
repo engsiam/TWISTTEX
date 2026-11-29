@@ -22,9 +22,9 @@ export function Footer() {
             <img
               src="/logo.png"
               alt="Twisttex International"
-              className="h-14 w-auto brightness-0 invert sm:h-16"
-              width={200}
-              height={56}
+              className="h-28 w-auto brightness-0 invert sm:h-32"
+              width={467}
+              height={112}
             />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist">
               {company.positioning} We source, develop and inspect fabrics so apparel
@@ -59,7 +59,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-paper"
+                  className="inline-flex cursor-pointer items-center gap-2.5 transition-colors hover:text-paper"
                 >
                   <Mail className="size-4 text-clay-soft" strokeWidth={1.75} />
                   {contact.email}
@@ -80,7 +80,7 @@ export function Footer() {
             </ul>
             <a
               href={`mailto:${contact.email}?subject=Fabric%20Enquiry`}
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-paper/30 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-paper/70 hover:bg-paper/10"
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-paper/30 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-paper/70 hover:bg-paper/10"
             >
               Request a Quote
               <ArrowUpRight className="size-3.5" strokeWidth={2} />
@@ -93,10 +93,10 @@ export function Footer() {
             © {year} {company.name}. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs text-mist">
-            <a href="#top" className="transition-colors hover:text-paper">
+            <a href="#top" className="cursor-pointer transition-colors hover:text-paper">
               Privacy Policy
             </a>
-            <a href="#top" className="transition-colors hover:text-paper">
+            <a href="#top" className="cursor-pointer transition-colors hover:text-paper">
               Terms of Trade
             </a>
           </div>

@@ -128,3 +128,13 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Full-screen 404 page */
+.not-found {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background-color: #ffffff;
+  color: var(--color-ink);
+}
