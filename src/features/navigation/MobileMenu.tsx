@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useAppStore } from "../../store/useAppStore";
 import { contact, navLinks } from "../../data/company";
 import { EASE_OUT_EXPO } from "../../lib/motion";
@@ -31,12 +31,22 @@ const menuSwatchChips = [
 
 const LINK_STAGGER = 0.06;
 const LINK_BASE_DELAY = 0.18;
+export const FABRIC_MENU_ITEMS = [
+  { label: "Woven Fabrics" },
+  { label: "Knit Fabrics" },
+  { label: "Other Fabrics" },
+];
 
 export function MobileMenu() {
   const open = useAppStore((state) => state.mobileNavOpen);
   const setMobileNavOpen = useAppStore((state) => state.setMobileNavOpen);
   const activeSection = useAppStore((state) => state.activeSection);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const [fabricsOpen, setFabricsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) setFabricsOpen(false);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -140,14 +150,16 @@ export function MobileMenu() {
             <ul className="flex flex-col">
               {navLinks.map((link, index) => {
                 const isActive = activeSection === link.id;
+                const isFabrics = link.id === "fabrics";
                 return (
                   <li key={link.id} className="relative">
                     <div className="overflow-hidden">
                       <motion.button
                         type="button"
-                        onClick={() => navigateTo(link.id)}
-                        aria-current={isActive ? "true" : undefined}
-                        className="group flex w-full items-baseline gap-5 py-4 text-left sm:py-5"
+                        onClick={() => (isFabrics ? setFabricsOpen((value) => !value) : navigateTo(link.id))}
+                        aria-current={isActive && !isFabrics ? "true" : undefined}
+                        aria-expanded={isFabrics ? fabricsOpen : undefined}
+                        className="group flex w-full cursor-pointer items-baseline gap-5 py-4 text-left sm:py-5"
                         initial={{ y: "120%" }}
                         animate={{ y: 0 }}
                         transition={{
@@ -167,15 +179,24 @@ export function MobileMenu() {
                         >
                           {link.label}
                         </span>
-                        {isActive && (
+                        {isActive && !isFabrics && (
                           <span
                             aria-hidden="true"
                             className="mt-1 size-1.5 shrink-0 rounded-full bg-clay-soft"
                           />
                         )}
+                        {isFabrics && (
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={cn(
+                              "size-6 shrink-0 self-center text-clay-soft transition-transform duration-300",
+                              fabricsOpen && "rotate-180"
+                            )}
+                          />
+                        )}
                       </motion.button>
                     </div>
-                    {index < navLinks.length - 1 && (
+                    {index < navLinks.length - 1 && !isFabrics && (
                       <motion.span
                         aria-hidden="true"
                         className="absolute bottom-0 left-0 h-px w-full origin-left bg-paper/12"
@@ -187,6 +208,28 @@ export function MobileMenu() {
                           delay: 0.28 + index * LINK_STAGGER,
                         }}
                       />
+                    )}
+                    {isFabrics && fabricsOpen && (
+                      <motion.ul
+                        id="fabrics-menu-panel"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
+                        className="overflow-hidden"
+                      >
+                        {FABRIC_MENU_ITEMS.map((item) => (
+                          <li key={item.label}>
+                            <button
+                              type="button"
+                              onClick={() => navigateTo("fabrics")}
+                              className="block w-full cursor-pointer py-3 text-left text-lg text-paper/80 transition-colors duration-300 hover:text-paper"
+                            >
+                              {item.label}
+                            </button>
+                          </li>
+                        ))}
+                      </motion.ul>
                     )}
                   </li>
                 );
@@ -213,7 +256,7 @@ export function MobileMenu() {
               </div>
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-1.5 pb-1 text-xs font-semibold text-mist underline-offset-4 transition-colors hover:text-paper hover:underline"
+                className="inline-flex cursor-pointer items-center gap-1.5 pb-1 text-xs font-semibold text-mist underline-offset-4 transition-colors hover:text-paper hover:underline"
               >
                 {contact.email}
                 <ArrowUpRight className="size-3.5" strokeWidth={2} />
@@ -223,7 +266,7 @@ export function MobileMenu() {
             <button
               type="button"
               onClick={() => navigateTo("contact")}
-              className="mt-6 w-full rounded-full bg-clay py-3.5 text-[11px] font-bold uppercase tracking-[0.16em] text-paper transition-colors duration-300 active:bg-clay-deep sm:py-4 sm:text-xs"
+              className="mt-6 w-full cursor-pointer rounded-full bg-clay py-3.5 text-[11px] font-bold uppercase tracking-[0.16em] text-paper transition-colors duration-300 active:bg-clay-deep sm:py-4 sm:text-xs"
             >
               Start an Enquiry
             </button>

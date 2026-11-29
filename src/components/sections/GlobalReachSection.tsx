@@ -194,7 +194,7 @@ export function GlobalReachCard() {
             <RevealItem className="mt-10 max-w-xl">
               <a
                 href="#trade"
-                className="inline-flex items-center gap-2 border-l-2 border-clay pl-5 text-sm font-semibold text-paper transition-colors hover:text-clay-soft focus-visible:outline-clay-soft"
+                className="inline-flex cursor-pointer items-center gap-2 border-l-2 border-clay pl-5 text-sm font-semibold text-paper transition-colors hover:text-clay-soft focus-visible:outline-clay-soft"
               >
                 Follow the three-stage logistics route in Trade <span aria-hidden="true">→</span>
               </a>

@@ -41,7 +41,7 @@ export function Button({
   disabled = false,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-[0.14em]",
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-[0.14em",
     "transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-60",
     variantClasses[variant],
     sizeClasses[size],

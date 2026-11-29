@@ -10,7 +10,7 @@ export function Logo({ tone = "dark", className }: LogoProps) {
   return (
     <Link
       to="/"
-      className={cn("group inline-flex items-center gap-2", className)}
+      className={cn("group inline-flex cursor-pointer items-center gap-2", className)}
       aria-label="Twisttex International — back to top"
     >
       <span className="relative block h-[4.5rem] w-[7rem] shrink-0 overflow-hidden sm:h-20 sm:w-[7.75rem] lg:h-[5.625rem] lg:w-[8.625rem]">

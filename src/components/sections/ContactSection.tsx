@@ -54,7 +54,7 @@ export function ContactSection() {
               <RevealItem>
                 <a
                   href={`mailto:${contact.email}?subject=Fabric%20Enquiry`}
-                  className="group flex items-center gap-4 rounded-xl border border-ink/10 bg-white/70 p-5 transition-colors hover:border-clay/40"
+                  className="group flex cursor-pointer items-center gap-4 rounded-xl border border-ink/10 bg-white/70 p-5 transition-colors hover:border-clay/40"
                 >
                   <span
                     aria-hidden="true"
