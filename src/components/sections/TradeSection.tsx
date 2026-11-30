@@ -25,7 +25,7 @@ export function TradeSection() {
   return (
     <section
       id="trade"
-      className="bg-paper py-14 sm:py-24 lg:py-32"
+      className="bg-paper py-24 sm:py-32 max-sm:py-14"
       aria-labelledby="trade-heading"
     >
       <Container>
@@ -40,22 +40,22 @@ export function TradeSection() {
           className="max-w-2xl"
         />
 
-        <RevealGroup className="mt-8 grid gap-4 sm:mt-14 sm:gap-5">
-          <RevealItem className="rounded-xl border border-ink/10 bg-white p-5 shadow-card sm:p-8">
+        <RevealGroup className="mt-14 grid gap-5 max-sm:mt-8 max-sm:gap-4">
+          <RevealItem className="rounded-xl border border-ink/10 bg-white p-7 shadow-card sm:p-8 max-sm:p-5">
             <span className="flex size-10 items-center justify-center rounded-full bg-night text-paper">
               <Building2 className="size-4.5" strokeWidth={1.75} />
             </span>
-            <h3 className="mt-4 font-display text-2xl font-medium tracking-tight sm:mt-5">
+            <h3 className="mt-5 font-display text-2xl font-medium tracking-tight max-sm:mt-4">
               Buyer programmes
             </h3>
             <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-ink/45">
               New & current buyers
             </p>
-            <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-5">
+            <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5 max-sm:mt-4 max-sm:gap-2">
               {content.buyers.map((buyer, index) => (
                 <li
                   key={`${buyer.name}-${index}`}
-                  className={`buyer-logo-tile flex min-h-24 min-w-0 flex-col items-center justify-center rounded-lg border border-ink/10 bg-parchment/45 px-2 py-2.5 text-center shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-clay/35 hover:shadow-card sm:min-h-32 sm:px-3 sm:py-3 ${content.buyers.length % 3 === 1 && index === content.buyers.length - 1 ? "sm:col-start-2 xl:col-start-auto" : ""}`}
+                  className={`buyer-logo-tile flex min-h-32 min-w-0 flex-col items-center justify-center rounded-lg border border-ink/10 bg-parchment/45 px-3 py-3 text-center shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-clay/35 hover:shadow-card max-sm:min-h-24 max-sm:px-2 max-sm:py-2.5 ${content.buyers.length % 3 === 1 && index === content.buyers.length - 1 ? "sm:col-start-2 xl:col-start-auto" : ""}`}
                 >
                   {buyer.logoSrc && (
                     <img
@@ -66,7 +66,7 @@ export function TradeSection() {
                       decoding="async"
                       width={80}
                       height={80}
-                      className="buyer-logo-art size-12 object-contain sm:size-20"
+                      className="buyer-logo-art size-16 object-contain sm:size-20 max-sm:size-12"
                     />
                   )}
                   {/* <span className={`${buyer.logoSrc ? "mt-2" : ""} max-w-full text-xs font-semibold leading-snug text-ink`}>
@@ -105,13 +105,13 @@ export function TradeSection() {
 
           <GlobalReachCard />
 
-          <RevealItem className="rounded-xl border border-ink/10 bg-white p-5 shadow-card sm:p-8">
+          <RevealItem className="rounded-xl border border-ink/10 bg-white p-7 shadow-card sm:p-8 max-sm:p-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <span className="flex size-10 items-center justify-center rounded-full bg-night text-paper">
                   <ContainerIcon className="size-4.5" strokeWidth={1.75} />
                 </span>
-                <h3 className="mt-4 font-display text-2xl font-medium tracking-tight sm:mt-5">
+                <h3 className="mt-5 font-display text-2xl font-medium tracking-tight max-sm:mt-4">
                   Logistics, step by step
                 </h3>
               </div>
@@ -124,7 +124,7 @@ export function TradeSection() {
             <div
               role="list"
               aria-label="Three-stage supply route"
-              className="mt-5 grid gap-2.5 sm:mt-7 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-stretch sm:gap-2"
+              className="mt-7 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-stretch sm:gap-2 max-sm:mt-5 max-sm:gap-2.5"
             >
               {content.logisticsRoute.map((stage, index) => {
                 const StageIcon = routeIcons[index % routeIcons.length] ?? Truck;
@@ -132,7 +132,7 @@ export function TradeSection() {
                   <Fragment key={stage.id}>
                     <div
                       role="listitem"
-                      className="min-w-0 rounded-lg border border-ink/10 bg-parchment/70 p-3.5 sm:p-3 lg:p-4"
+                      className="min-w-0 rounded-lg border border-ink/10 bg-parchment/70 p-4 sm:p-3 lg:p-4 max-sm:p-3.5"
                     >
                       <div className="flex items-center gap-2 text-clay">
                         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white">
@@ -167,13 +167,13 @@ export function TradeSection() {
             </div>
           </RevealItem>
 
-          <RevealItem className="rounded-xl border border-ink/10 bg-night p-5 text-paper shadow-card sm:p-8">
-            <div className="flex flex-col gap-6 md:flex-row md:gap-12">
+          <RevealItem className="rounded-xl border border-ink/10 bg-night p-7 text-paper shadow-card sm:p-8 max-sm:p-5">
+            <div className="flex flex-col gap-8 md:flex-row md:gap-12 max-sm:gap-6">
               <div className="md:max-w-xs">
                 <span className="flex size-10 items-center justify-center rounded-full bg-paper/10 text-clay-soft">
                   <CreditCard className="size-4.5" strokeWidth={1.75} />
                 </span>
-                <h3 className="mt-4 font-display text-2xl font-medium tracking-tight sm:mt-5">
+                <h3 className="mt-5 font-display text-2xl font-medium tracking-tight max-sm:mt-4">
                   Payment, stated clearly
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-mist">
@@ -193,8 +193,8 @@ export function TradeSection() {
               </div>
             </div>
 
-            <div className="mt-6 border-t border-paper/15 pt-5">
-              <div className="grid gap-4 sm:grid-cols-[1fr_2fr] sm:items-start sm:gap-5">
+            <div className="mt-8 border-t border-paper/15 pt-6 max-sm:mt-6 max-sm:pt-5">
+              <div className="grid gap-5 sm:grid-cols-[1fr_2fr] sm:items-start max-sm:gap-4">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-clay-soft">
                     Order quantities
@@ -203,11 +203,11 @@ export function TradeSection() {
                     Minimums are confirmed for each fabric and colour.
                   </p>
                 </div>
-                <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
+                <div className="grid gap-3 sm:grid-cols-2 max-sm:gap-2.5">
                   {orderMinimums.map((minimum) => (
                     <div
                       key={minimum.id}
-                      className="rounded-lg border border-paper/15 bg-paper/5 px-3.5 py-2.5"
+                      className="rounded-lg border border-paper/15 bg-paper/5 px-4 py-3 max-sm:px-3.5 max-sm:py-2.5"
                     >
                       <p className="font-display text-xl font-semibold text-paper">
                         {minimum.acronym}
@@ -221,7 +221,7 @@ export function TradeSection() {
                 </div>
               </div>
 
-              <div className="mt-4 rounded-lg border border-paper/15 bg-paper/[0.04] p-3.5 sm:p-5">
+              <div className="mt-5 rounded-lg border border-paper/15 bg-paper/[0.04] p-4 sm:p-5 max-sm:mt-4 max-sm:p-3.5">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-clay-soft">

@@ -289,7 +289,7 @@ export function FabricShowcaseSection() {
   return (
     <section
       id="showcase"
-      className="relative bg-night py-14 text-paper sm:py-24"
+      className="relative bg-night py-20 text-paper sm:py-28 max-sm:py-14"
       aria-labelledby="showcase-heading-mobile"
     >
       <Container>
@@ -305,7 +305,7 @@ export function FabricShowcaseSection() {
           lead="Surface, construction and handfeel — studied before it ever reaches your lab-dip review."
         />
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 max-sm:mt-8 max-sm:grid-cols-2 max-sm:gap-3">
           {showcaseSwatches.map((swatch, index) => (
             <motion.article
               key={swatch.id}
@@ -317,7 +317,7 @@ export function FabricShowcaseSection() {
                 ease: EASE_OUT_EXPO,
                 delay: (index % 2) * 0.09,
               }}
-              className="relative h-56 overflow-hidden rounded-xl border border-paper/10 bg-night-raised shadow-panel sm:h-80"
+              className="relative h-80 overflow-hidden rounded-xl border border-paper/10 bg-night-raised shadow-panel max-sm:h-56"
             >
               <EditableImage
                 src={swatch.image}
@@ -330,17 +330,17 @@ export function FabricShowcaseSection() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent"
               />
-              <span className="absolute right-3 top-3 rounded-full border border-paper/15 bg-night/50 px-2 py-0.5 font-display text-[0.55rem] font-bold tabular-nums tracking-[0.16em] text-mist backdrop-blur-sm sm:right-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[0.65rem] sm:tracking-[0.22em]">
+              <span className="absolute right-4 top-4 rounded-full border border-paper/15 bg-night/50 px-3 py-1 font-display text-[0.65rem] font-bold tabular-nums tracking-[0.22em] text-mist backdrop-blur-sm max-sm:right-3 max-sm:top-3 max-sm:px-2 max-sm:py-0.5 max-sm:text-[0.55rem] max-sm:tracking-[0.16em]">
                 {pad(index + 1)} / {pad(showcaseSwatches.length)}
               </span>
-              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
-                <p className="font-display text-[0.5rem] font-bold uppercase tracking-[0.22em] text-clay-soft sm:text-[0.65rem] sm:tracking-[0.28em]">
+              <div className="absolute inset-x-0 bottom-0 p-5 max-sm:p-3.5">
+                <p className="font-display text-[0.65rem] font-bold uppercase tracking-[0.28em] text-clay-soft max-sm:text-[0.5rem] max-sm:tracking-[0.22em]">
                   {swatch.weave}
                 </p>
-                <h3 className="mt-1.5 font-display text-lg font-medium leading-tight text-white sm:mt-1.5 sm:text-2xl">
+                <h3 className="mt-1.5 font-display text-2xl font-medium text-white max-sm:text-lg max-sm:leading-tight">
                   {swatch.title}
                 </h3>
-                <p className="mt-1 line-clamp-2 text-[11px] italic text-clay-soft/90 sm:line-clamp-none sm:text-sm">
+                <p className="mt-1 text-sm italic text-clay-soft/90 max-sm:line-clamp-2 max-sm:text-[11px]">
                   {swatch.note}
                 </p>
               </div>
@@ -348,7 +348,7 @@ export function FabricShowcaseSection() {
           ))}
         </div>
 
-        <div className="mt-8 flex justify-center sm:mt-12">
+        <div className="mt-12 flex justify-center max-sm:mt-8">
           <Button
             variant="outlineDark"
             onClick={() => scrollToSection("contact")}

@@ -10,19 +10,19 @@ export function Footer() {
 
   return (
     <footer className="bg-night text-paper">
-      <Container className="py-8 sm:py-12">
+      <Container className="py-10 sm:py-12 max-sm:py-8">
         <motion.div
           variants={staggerParent(0.1)}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
-          className="grid gap-8 md:grid-cols-12"
+          className="grid gap-10 md:grid-cols-12 max-sm:gap-8"
         >
           <motion.div variants={fadeUp} className="md:col-span-5">
             <img
               src="/logo.png"
               alt="Twisttex International"
-              className="h-20 w-auto brightness-0 invert sm:h-32"
+              className="h-28 w-auto brightness-0 invert sm:h-32 max-sm:h-20"
               width={467}
               height={112}
             />
@@ -36,7 +36,7 @@ export function Footer() {
             <h3 className="text-[11px] font-bold uppercase tracking-[0.26em] text-clay-soft">
               Explore
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:block sm:space-y-3">
+            <ul className="mt-5 space-y-3 max-sm:mt-4 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-2.5 max-sm:space-y-0">
               {navLinks.map((link) => (
                 <li key={link.id}>
                   <button
@@ -55,7 +55,7 @@ export function Footer() {
             <h3 className="text-[11px] font-bold uppercase tracking-[0.26em] text-clay-soft">
               Contact
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-paper/80">
+            <ul className="mt-5 space-y-3 text-sm text-paper/80 max-sm:mt-4">
               <li>
                 <a
                   href={`mailto:${contact.email}`}
@@ -88,7 +88,7 @@ export function Footer() {
           </motion.div>
         </motion.div>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-paper/10 pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-paper/10 pt-6 max-sm:mt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-mist">
             © {year} {company.name}. All rights reserved.
           </p>

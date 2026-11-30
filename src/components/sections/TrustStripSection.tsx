@@ -6,13 +6,13 @@ import { trustPoints } from "../../data/capabilities";
 export function TrustStripSection() {
   return (
     <section aria-label="Capability highlights" className="border-b border-ink/10 bg-paper">
-      <Container className="py-10 sm:py-16">
+      <Container className="py-14 sm:py-16 max-sm:py-10">
         <motion.dl
           variants={staggerParent(0.1)}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
-          className="grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-10 lg:grid-cols-4 lg:gap-0"
+          className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 max-sm:grid-cols-2 max-sm:gap-x-5 max-sm:gap-y-7"
         >
           {trustPoints.map((point, index) => (
             <motion.div
@@ -23,8 +23,8 @@ export function TrustStripSection() {
               <span className="text-[11px] font-bold tracking-[0.2em] text-clay tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <dt className="font-display text-lg font-medium sm:text-xl">{point.title}</dt>
-              <dd className="text-[13px] leading-relaxed text-ink/65 sm:text-sm">{point.caption}</dd>
+              <dt className="font-display text-xl font-medium max-sm:text-lg">{point.title}</dt>
+              <dd className="text-sm leading-relaxed text-ink/65 max-sm:text-[13px]">{point.caption}</dd>
             </motion.div>
           ))}
         </motion.dl>
