@@ -51,7 +51,7 @@ export function ProcessSection() {
     <section
       ref={sectionRef}
       id="process"
-      className="bg-parchment py-24 sm:py-32"
+      className="bg-parchment py-14 sm:py-24 lg:py-32"
       aria-labelledby="process-heading"
     >
       <Container>
@@ -103,7 +103,7 @@ export function ProcessSection() {
         </div>
 
         {/* ── Mobile / tablet: vertical timeline ── */}
-        <ol className="relative mx-auto mt-14 max-w-2xl lg:hidden">
+        <ol className="relative mx-auto mt-8 max-w-2xl sm:mt-14 lg:hidden">
           <div
             aria-hidden="true"
             className="absolute top-1 bottom-1 left-[1.375rem] w-px bg-ink/15"
@@ -121,22 +121,22 @@ export function ProcessSection() {
               whileInView="visible"
               viewport={VIEWPORT}
               transition={{ delay: index * 0.04 }}
-              className="relative flex gap-6 pb-10 pl-16 last:pb-0 sm:gap-8 sm:pl-20"
+              className="relative flex gap-5 pb-6 pl-14 last:pb-0 sm:gap-8 sm:pb-10 sm:pl-20"
             >
               <span className="absolute left-0 flex size-11 items-center justify-center rounded-full bg-night font-display text-sm font-semibold text-paper shadow-card">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div className="pt-1.5">
-                <h3 className="font-display text-xl font-medium tracking-tight">
+              <div className="pt-1">
+                <h3 className="font-display text-lg font-medium tracking-tight sm:text-xl">
                   {step.title}
                 </h3>
-                <p className="mt-2 leading-relaxed text-ink/65">{step.description}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink/65 sm:mt-2 sm:text-base">{step.description}</p>
               </div>
             </motion.li>
           ))}
         </ol>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center sm:mt-12">
           <button
             type="button"
             onClick={() => scrollToSection("contact")}

@@ -53,11 +53,11 @@ export function FabricCategoriesSection() {
   return (
     <section
       id="fabrics"
-      className="bg-parchment py-24 sm:py-32"
+      className="bg-parchment py-14 sm:py-24 lg:py-32"
       aria-labelledby="fabrics-heading"
     >
       <Container>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             label="Fabric Categories"
             title={
@@ -72,7 +72,7 @@ export function FabricCategoriesSection() {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
-            className="max-w-sm text-sm leading-relaxed text-ink/65 lg:pb-2 lg:text-right"
+            className="max-w-sm text-[13px] leading-relaxed text-ink/65 sm:text-sm lg:pb-2 lg:text-right"
           >
             Woven and knitted fabrics, alongside specialist ranges. Every construction is developed and
             approved against a reference before bulk production begins.
@@ -80,7 +80,7 @@ export function FabricCategoriesSection() {
           </motion.p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-12 lg:gap-6">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:auto-rows-fr lg:grid-cols-12 lg:gap-6">
           {displayedCategories.map((category) => {
             const cardDetails = fabricCardDetails[category.id];
             const detailList = cardDetails
@@ -105,7 +105,8 @@ export function FabricCategoriesSection() {
                 whileInView="visible"
                 viewport={VIEWPORT}
                 className={cn(
-                  "group relative overflow-hidden rounded-xl shadow-card",
+                  "group relative min-w-0 overflow-hidden rounded-xl shadow-card max-sm:aspect-auto max-sm:min-h-[11.5rem]",
+                  category.id === "other" && "max-sm:col-span-2",
                   category.span,
                   category.aspect
                 )}
@@ -126,23 +127,23 @@ export function FabricCategoriesSection() {
                   </span>
                 )}
 
-                <div className="absolute top-4 right-4 flex size-10 translate-y-1 items-center justify-center rounded-full bg-paper/95 text-ink opacity-0 shadow-panel transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div className="absolute top-4 right-4 hidden size-10 translate-y-1 items-center justify-center rounded-full bg-paper/95 text-ink opacity-0 shadow-panel transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:flex">
                   <ArrowUpRight className="size-4" strokeWidth={2} />
                 </div>
 
                 <div
                   className={cn(
-                    "relative flex h-full min-h-44 flex-col justify-end p-6 sm:p-7"
+                    "relative flex h-full min-h-0 flex-col justify-end p-4 sm:min-h-44 sm:p-7"
                   )}
                 >
-                  <h3 className="font-display text-2xl font-medium text-paper sm:text-[1.65rem]">
+                  <h3 className="font-display text-lg leading-tight font-medium text-paper sm:text-2xl lg:text-[1.65rem]">
                     {category.title}
                   </h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-paper/85">
+                  <p className="mt-1.5 line-clamp-3 max-w-2xl text-[11px] leading-snug text-paper/80 sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed sm:text-paper/85">
                     {category.description}
                   </p>
                   {(tags.length > 0 || futureTags.length > 0) && (
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-4 hidden flex-wrap gap-2 sm:flex">
                       {tags.map((tag) => (
                         <Tag key={tag} label={tag} />
                       ))}
@@ -167,15 +168,15 @@ export function FabricCategoriesSection() {
                   {cardDetails && (
                     <span
                       aria-hidden="true"
-                      className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-paper/45 bg-night/35 px-4 py-2 text-xs font-semibold tracking-wide text-paper backdrop-blur-md transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink group-focus-within:border-paper group-focus-within:bg-paper group-focus-within:text-ink"
+                      className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-paper/45 bg-night/35 px-3 py-1.5 text-[10px] font-semibold tracking-wide text-paper backdrop-blur-md transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink group-focus-within:border-paper group-focus-within:bg-paper group-focus-within:text-ink sm:mt-5 sm:gap-2 sm:px-4 sm:py-2 sm:text-xs"
                     >
                       See more
                       {detailList && (
-                        <span className="border-l border-paper/40 pl-2 text-[11px] font-medium opacity-80 group-hover:border-ink/25">
+                        <span className="hidden border-l border-paper/40 pl-2 text-[11px] font-medium opacity-80 group-hover:border-ink/25 sm:inline">
                           {detailList.groups.length} ranges
                         </span>
                       )}
-                      <ArrowUpRight className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                      <ArrowUpRight className="size-3 sm:size-3.5" strokeWidth={2.5} aria-hidden="true" />
                     </span>
                   )}
                 </div>

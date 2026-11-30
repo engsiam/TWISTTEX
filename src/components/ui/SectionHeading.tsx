@@ -28,7 +28,7 @@ export function SectionHeading({
       whileInView="visible"
       viewport={VIEWPORT}
       className={cn(
-        "flex flex-col gap-5",
+        "flex flex-col gap-4 sm:gap-5",
         align === "center" && "items-center text-center",
         className
       )}
@@ -38,7 +38,7 @@ export function SectionHeading({
       </SectionLabel>
       <h2
         className={cn(
-          "max-w-2xl font-display text-4xl leading-[1.06] font-medium tracking-tight text-balance sm:text-5xl",
+          "max-w-2xl font-display text-[2rem] leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl",
           tone === "light" ? "text-ink" : "text-paper"
         )}
       >
@@ -47,7 +47,7 @@ export function SectionHeading({
       {lead && (
         <p
           className={cn(
-            "max-w-xl text-base leading-relaxed sm:text-lg",
+            "max-w-xl text-sm leading-relaxed sm:text-lg",
             tone === "light" ? "text-ink/70" : "text-mist"
           )}
         >

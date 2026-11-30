@@ -37,11 +37,11 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="bg-paper py-24 sm:py-32"
+      className="bg-paper py-14 sm:py-24 lg:py-32"
       aria-labelledby="about-heading"
     >
       <Container>
-        <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-10 sm:gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <SectionHeading
@@ -57,7 +57,7 @@ export function AboutSection() {
                 }
                 lead="Twisttex International exists to make fabric the strongest part of your product — not the riskiest. We work between buyers and mills with one accountability: what was approved is what ships."
               />
-              <RevealGroup className="mt-9 space-y-6">
+              <RevealGroup className="mt-7 space-y-5 sm:mt-9 sm:space-y-6">
                 {aboutPoints.map((point) => (
                   <RevealItem
                     key={point.id}
@@ -94,7 +94,7 @@ export function AboutSection() {
 
               <motion.figure
                 initial={false}
-                className="absolute -bottom-10 -left-4 w-[42%] overflow-hidden rounded-lg shadow-panel ring-4 ring-paper sm:-left-10"
+                className="absolute -bottom-10 -left-4 w-[42%] overflow-hidden rounded-lg shadow-panel ring-4 ring-paper sm:-left-6"
               >
                 {/* Real-photo slot: /public/images/about-fabric-closeup.jpg */}
                 <EditableImage
@@ -115,7 +115,7 @@ export function AboutSection() {
               </div>
             </Parallax>
 
-            <blockquote className="mt-20 max-w-lg border-l-2 border-clay pl-6 sm:ml-auto sm:pl-8">
+            <blockquote className="mt-14 max-w-lg border-l-2 border-clay pl-6 sm:mt-20 sm:ml-auto sm:pl-8">
               <p className="font-display text-2xl leading-snug font-medium text-balance italic sm:text-[1.7rem]">
                 “We treat every metre of fabric as a promise made to our buyer.”
               </p>
@@ -124,7 +124,7 @@ export function AboutSection() {
             <button
               type="button"
               onClick={() => scrollToSection("fabrics")}
-              className="group mt-10 inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.16em] text-clay transition-colors hover:text-clay-deep sm:ml-auto sm:flex"
+              className="group mt-8 inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.16em] text-clay transition-colors hover:text-clay-deep sm:mt-10 sm:ml-auto sm:flex"
             >
               See what we source
               <ArrowRight

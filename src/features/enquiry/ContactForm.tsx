@@ -188,9 +188,9 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="enquiry-form-heading"
-      className="rounded-xl border border-ink/10 bg-white p-6 shadow-card sm:p-9"
+      className="rounded-xl border border-ink/10 bg-white p-4 shadow-card sm:p-9"
     >
-      <div className="mb-7">
+      <div className="mb-5 sm:mb-7">
         <h3
           id="enquiry-form-heading"
           className="font-display text-2xl font-medium tracking-tight text-ink sm:text-[1.75rem]"
@@ -198,7 +198,7 @@ export function ContactForm() {
           Tell us what you need.
         </h3>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div>
           <label htmlFor="enquiry-name" className={labelClasses}>
             Name <span aria-hidden="true" className="text-clay">*</span>
@@ -327,7 +327,7 @@ export function ContactForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <div>
               <label htmlFor="enquiry-mcq" className={labelClasses}>
                 MCQ <span className="font-normal text-ink/50">(minimum colour quantity)</span>
@@ -371,7 +371,7 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="mt-4 grid gap-5 sm:grid-cols-2 sm:items-end">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:items-end sm:gap-5">
             <div>
               <label htmlFor="enquiry-quantity-unit" className={labelClasses}>
                 Unit for MCQ and MOQ

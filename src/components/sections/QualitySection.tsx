@@ -31,7 +31,7 @@ function CertificationLogo({ mark }: { mark: CertificationMark }) {
       onError={() => setImageFailed(true)}
       width={64}
       height={64}
-      className="size-14 object-contain sm:size-16"
+      className="size-11 object-contain sm:size-16"
     />
   );
 }
@@ -41,11 +41,11 @@ export function QualitySection() {
   return (
     <section
       id="quality"
-      className="bg-paper py-24 sm:py-32"
+      className="bg-paper py-14 sm:py-24 lg:py-32"
       aria-labelledby="quality-heading"
     >
       <Container>
-        <div className="grid items-start gap-16 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-start gap-10 sm:gap-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <SectionHeading
               label="Quality & Compliance"
@@ -57,7 +57,7 @@ export function QualitySection() {
               lead="Buyer uncertainty is reduced by evidence. Every stage of our supply chain carries defined checkpoints — and the documentation to prove them."
             />
 
-            <RevealGroup className="mt-10 space-y-7">
+            <RevealGroup className="mt-8 space-y-5 sm:mt-10 sm:space-y-7">
               {qualityPractices.map((practice) => (
                 <RevealItem key={practice.id} className="flex gap-4">
                   <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-clay/10">
@@ -94,8 +94,8 @@ export function QualitySection() {
                 </Parallax>
               </RevealItem>
 
-              <RevealItem className="relative z-10 -mt-14 ml-auto w-[88%] sm:w-[78%]">
-                <div className="rounded-xl border border-ink/10 bg-white p-6 shadow-panel sm:p-7">
+              <RevealItem className="relative z-10 -mt-10 ml-auto w-[88%] sm:-mt-14 sm:w-[78%]">
+                <div className="rounded-xl border border-ink/10 bg-white p-5 shadow-panel sm:p-7">
                   <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-4">
                     <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink">
                       Inspection Checklist
@@ -128,7 +128,7 @@ export function QualitySection() {
       </Container>
 
       {/* Full-width certification showcase */}
-      <div className="border-t border-ink/10 bg-parchment/55 py-16 sm:py-20">
+      <div className="border-t border-ink/10 bg-parchment/55 py-10 sm:py-20">
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div>
@@ -142,13 +142,13 @@ export function QualitySection() {
             </p>
           </div>
 
-          <RevealGroup className="mt-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 sm:gap-4">
+          <RevealGroup className="mt-6 grid w-full grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
             {content.certifications.map((mark) => (
               <RevealItem
                 key={mark.id}
-                className="certification-logo-tile flex min-h-32 flex-col items-center justify-center rounded-xl border border-ink/10 bg-white px-3 py-4 text-center shadow-sm sm:min-h-36 sm:px-5"
+                className="certification-logo-tile flex min-h-24 flex-col items-center justify-center rounded-xl border border-ink/10 bg-white px-3 py-3 text-center shadow-sm sm:min-h-36 sm:px-5 sm:py-4"
               >
-                <div className="certification-logo-art flex h-16 w-full items-center justify-center sm:h-[4.5rem]">
+                <div className="certification-logo-art flex h-12 w-full items-center justify-center sm:h-[4.5rem]">
                   <CertificationLogo mark={mark} />
                 </div>
                 <span className="mt-2 text-[11px] font-semibold leading-snug text-ink/65">

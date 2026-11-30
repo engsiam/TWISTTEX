@@ -39,7 +39,7 @@ function InteractiveGlobe() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[22rem]">
+    <div className="mx-auto w-full max-w-[17rem] sm:max-w-[22rem]">
       <div
         role="group"
         aria-label="Indicative fabric sourcing regions in China. Drag or use the turn buttons to rotate; hover, focus or select a numbered marker to view its region."
@@ -139,7 +139,7 @@ function InteractiveGlobe() {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="mt-5 min-h-28 border-l-2 border-clay pl-5"
+        className="mt-4 min-h-24 border-l-2 border-clay pl-5 sm:mt-5 sm:min-h-28"
       >
         {activeRegion ? (
           <>
@@ -163,9 +163,9 @@ function InteractiveGlobe() {
 
 export function GlobalReachCard() {
   return (
-    <RevealItem className="rounded-xl border border-ink/10 bg-night p-7 text-paper shadow-card sm:p-8">
+    <RevealItem className="rounded-xl border border-ink/10 bg-night p-5 text-paper shadow-card sm:p-8">
       <div id="global" role="region" aria-labelledby="global-heading">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-8 sm:gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="order-2 flex justify-center lg:order-1 lg:col-span-5">
             <InteractiveGlobe />
           </div>
@@ -182,7 +182,7 @@ export function GlobalReachCard() {
               lead={`${sourcingOrigins.headline}. Hover a marker to explore the indicative regions. Shipment documentation, carriage and delivery are shown in the Trade route.`}
             />
 
-            <RevealGroup className="mt-10 grid gap-8 sm:grid-cols-3">
+            <RevealGroup className="mt-8 grid gap-5 sm:grid-cols-3 sm:gap-8">
               {globalReadiness.map((point) => (
                 <RevealItem key={point.id} className="border-t border-paper/15 pt-5">
                   <h3 className="text-sm font-bold tracking-wide">{point.title}</h3>
@@ -191,7 +191,7 @@ export function GlobalReachCard() {
               ))}
             </RevealGroup>
 
-            <RevealItem className="mt-10 max-w-xl">
+            <RevealItem className="mt-8 max-w-xl sm:mt-10">
               <a
                 href="#trade"
                 className="inline-flex cursor-pointer items-center gap-2 border-l-2 border-clay pl-5 text-sm font-semibold text-paper transition-colors hover:text-clay-soft focus-visible:outline-clay-soft"
