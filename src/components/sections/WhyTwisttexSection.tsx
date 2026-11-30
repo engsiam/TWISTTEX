@@ -8,11 +8,11 @@ export function WhyTwisttexSection() {
   return (
     <section
       id="why-twisttex"
-      className="bg-paper py-24 sm:py-32"
+      className="bg-paper py-14 sm:py-24 lg:py-32"
       aria-labelledby="why-heading"
     >
       <Container>
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-8 sm:gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
               <SectionHeading
@@ -36,16 +36,16 @@ export function WhyTwisttexSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={VIEWPORT}
-                className="group grid gap-3 border-t border-ink/10 py-8 transition-colors duration-300 last:border-b hover:bg-parchment/50 sm:grid-cols-[5.5rem_1fr] sm:gap-6 sm:px-6 sm:py-9"
+                className="group grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-1 border-t border-ink/10 py-5 transition-colors duration-300 last:border-b hover:bg-parchment/50 sm:grid-cols-[5.5rem_1fr] sm:gap-6 sm:px-6 sm:py-9"
               >
-                <span className="font-display text-lg italic text-thread transition-colors duration-300 group-hover:text-clay">
+                <span className="font-display text-base italic text-thread transition-colors duration-300 group-hover:text-clay sm:text-lg">
                   {point.index}
                 </span>
                 <div>
-                  <h3 className="font-display text-3xl leading-tight font-medium tracking-tight sm:text-4xl">
+                  <h3 className="font-display text-2xl leading-tight font-medium tracking-tight sm:text-4xl">
                     {point.title}
                   </h3>
-                  <p className="mt-2.5 max-w-xl leading-relaxed text-ink/65">
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/65 sm:mt-2.5">
                     {point.description}
                   </p>
                 </div>

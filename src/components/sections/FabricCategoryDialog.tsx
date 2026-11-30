@@ -34,11 +34,11 @@ const categoryCopy = {
 export function FabricCategoryDialog({ categoryId, onClose }: FabricCategoryDialogProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
   const motionDuration = reduceMotion ? 0 : 0.22;
   const category = fabricDetailLists.find((list) => list.id === categoryId);
   const groups = category?.groups ?? [];
+  const [openGroup, setOpenGroup] = useState<string | null>(groups[0]?.title ?? null);
   const copy = categoryCopy[categoryId];
   const titleId = `${categoryId}-dialog-title`;
   const descriptionId = `${categoryId}-dialog-description`;

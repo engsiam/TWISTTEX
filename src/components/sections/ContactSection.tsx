@@ -11,17 +11,17 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-paper py-20 sm:py-28"
+      className="bg-paper py-14 sm:py-24"
       aria-labelledby="contact-heading"
     >
       <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-12">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-12">
           {/* Intro — first on mobile, left (~40%) column on desktop */}
           <div className="min-w-0 lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <SectionLabel>FABRIC SOURCING · CONTACT</SectionLabel>
             <h2
               id="contact-heading"
-              className="mt-5 font-display text-4xl leading-[1.08] font-medium tracking-tight text-balance text-ink sm:text-[2.75rem]"
+              className="mt-4 font-display text-[2rem] leading-[1.08] font-medium tracking-tight text-balance text-ink sm:mt-5 sm:text-[2.75rem]"
             >
               Have a fabric requirement?{" "}
               <span className="italic font-light">
@@ -29,7 +29,7 @@ export function ContactSection() {
                 <span className="text-clay">right solution.</span>
               </span>
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-ink/70">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/70 sm:mt-5 sm:text-base">
               Share your target construction, reference swatch, or sourcing
               challenge. Our team will review your requirements and provide
               suitable options, lead times, and practical guidance.

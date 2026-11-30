@@ -32,7 +32,7 @@ export function HeroSection() {
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-14 pb-16 pt-36 sm:pt-44 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-40">
+        <div className="grid items-center gap-10 pb-12 pt-28 sm:gap-14 sm:pb-16 sm:pt-44 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-40">
           <motion.div
             style={{ y: contentY }}
             variants={staggerParent(0.11)}
@@ -74,7 +74,7 @@ export function HeroSection() {
                   transition: { duration: 0.8, ease: EASE_OUT_EXPO },
                 },
               }}
-              className="mt-7 w-full max-w-[calc(100vw-2.5rem)] whitespace-normal break-words text-base leading-relaxed text-mist sm:max-w-xl sm:text-lg"
+              className="mt-6 w-full max-w-[calc(100vw-2.5rem)] whitespace-normal break-words text-base leading-relaxed text-mist sm:mt-7 sm:max-w-xl sm:text-lg"
             >
               {content.heroDescription}
             </motion.p>
@@ -88,7 +88,7 @@ export function HeroSection() {
                   transition: { duration: 0.8, ease: EASE_OUT_EXPO },
                 },
               }}
-              className="mt-10 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4"
             >
               <Button size="lg" onClick={() => scrollToSection("contact")}>
                 Start an Enquiry
@@ -104,7 +104,7 @@ export function HeroSection() {
             initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 0.25 }}
-            className="relative mx-auto aspect-[4/5] w-full max-w-md lg:col-span-5 lg:max-w-none"
+            className="relative mx-auto aspect-[5/4] w-full max-w-sm sm:aspect-[4/5] sm:max-w-md lg:col-span-5 lg:max-w-none"
           >
             {/* Layered fabric collage — each slot loads a real photo when
                 /public/images/hero-*.jpg exists, weave fallback otherwise */}
