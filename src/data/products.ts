@@ -14,7 +14,7 @@ export const fabricCategories: FabricCategory[] = [
     pattern: "plain",
     palette: { base: "#EAE2CF", warp: "#F6F1E3", weft: "#D9CDB2" },
     span: "sm:col-span-2 lg:col-span-7",
-    aspect: "aspect-[16/10]",
+    aspect: "aspect-[16/10] min-h-[21rem]",
     tags: [
       "Basic",
       "Twill",
@@ -34,7 +34,7 @@ export const fabricCategories: FabricCategory[] = [
     pattern: "knit",
     palette: { base: "#C6C0B2", warp: "#D6D1C4", weft: "#ABA393" },
     span: "sm:col-span-2 lg:col-span-5 lg:-mt-10",
-    aspect: "aspect-[4/5] sm:aspect-[4/5] lg:aspect-auto lg:h-full",
+    aspect: "min-h-[28rem] aspect-[4/5] lg:aspect-auto lg:min-h-0 lg:h-full",
     tags: [
       "Single jersey",
       "Double knits",
@@ -55,7 +55,7 @@ export const fabricCategories: FabricCategory[] = [
     pattern: "basket",
     palette: { base: "#6D6A5D", warp: "#898675", weft: "#565448" },
     span: "sm:col-span-2 lg:col-span-12",
-    aspect: "min-h-[22rem] sm:aspect-[16/7] sm:min-h-[22rem] lg:aspect-[16/5] lg:min-h-0",
+    aspect: "min-h-[24rem] sm:aspect-[16/7] sm:min-h-[22rem] lg:aspect-[16/5] lg:min-h-0",
     tags: [
       "Premium / Special Cotton",
       "FUNCTIONAL FABRICs/ Performance (Protection & outdoor)",

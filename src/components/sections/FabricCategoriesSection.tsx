@@ -76,12 +76,16 @@ export function FabricCategoriesSection() {
           >
             Woven and knitted fabrics, alongside specialist ranges. Every construction is developed and
             approved against a reference before bulk production begins.
+            <span className="mt-2 block text-ink/45">Select “See more” on a category to open its full fabric list.</span>
           </motion.p>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-12 lg:gap-6">
           {displayedCategories.map((category) => {
             const cardDetails = fabricCardDetails[category.id];
+            const detailList = cardDetails
+              ? fabricDetailLists.find((list) => list.id === cardDetails.id)
+              : undefined;
             const detailGroups = category.id === "woven"
               ? fabricDetailLists.find((list) => list.id === "woven-details")?.groups
               : category.id === "other"
@@ -159,12 +163,27 @@ export function FabricCategoriesSection() {
                       ))}
                     </div>
                   )}
+
+                  {cardDetails && (
+                    <span
+                      aria-hidden="true"
+                      className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-paper/45 bg-night/35 px-4 py-2 text-xs font-semibold tracking-wide text-paper backdrop-blur-md transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink group-focus-within:border-paper group-focus-within:bg-paper group-focus-within:text-ink"
+                    >
+                      See more
+                      {detailList && (
+                        <span className="border-l border-paper/40 pl-2 text-[11px] font-medium opacity-80 group-hover:border-ink/25">
+                          {detailList.groups.length} ranges
+                        </span>
+                      )}
+                      <ArrowUpRight className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                  )}
                 </div>
 
                 {cardDetails && (
                   <button
                     type="button"
-                    aria-label={`Explore ${cardDetails.label}`}
+                    aria-label={`See more — ${cardDetails.label}`}
                     aria-haspopup="dialog"
                     aria-expanded={openFabricDetails === cardDetails.id}
                     onClick={() => setOpenFabricDetails(cardDetails.id)}
