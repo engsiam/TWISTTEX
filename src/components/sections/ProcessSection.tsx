@@ -103,15 +103,15 @@ export function ProcessSection() {
         </div>
 
         {/* ── Mobile / tablet: vertical timeline ── */}
-        <ol className="relative mx-auto mt-14 max-w-2xl lg:hidden max-sm:mt-8">
+        <ol className="relative mx-auto mt-14 max-w-2xl lg:hidden max-sm:mt-8 max-sm:grid max-sm:grid-cols-2 max-sm:gap-3">
           <div
             aria-hidden="true"
-            className="absolute top-1 bottom-1 left-[1.375rem] w-px bg-ink/15"
+            className="absolute top-1 bottom-1 left-[1.375rem] w-px bg-ink/15 max-sm:hidden"
           />
           <motion.div
             aria-hidden="true"
             style={{ scaleY: reduceMotion ? 1 : progress }}
-            className="absolute top-1 bottom-1 left-[1.375rem] w-[2px] origin-top bg-clay"
+            className="absolute top-1 bottom-1 left-[1.375rem] w-[2px] origin-top bg-clay max-sm:hidden"
           />
           {processSteps.map((step, index) => (
             <motion.li
@@ -121,16 +121,16 @@ export function ProcessSection() {
               whileInView="visible"
               viewport={VIEWPORT}
               transition={{ delay: index * 0.04 }}
-              className="relative flex gap-6 pb-10 pl-16 last:pb-0 sm:gap-8 sm:pl-20 max-sm:gap-5 max-sm:pb-6 max-sm:pl-14"
+              className="relative flex gap-6 pb-10 pl-16 last:pb-0 sm:gap-8 sm:pl-20 max-sm:flex-col max-sm:items-start max-sm:gap-2 max-sm:rounded-lg max-sm:border max-sm:border-ink/10 max-sm:bg-white/70 max-sm:p-3.5 max-sm:shadow-sm"
             >
-              <span className="absolute left-0 flex size-11 items-center justify-center rounded-full bg-night font-display text-sm font-semibold text-paper shadow-card">
+              <span className="absolute left-0 flex size-11 items-center justify-center rounded-full bg-night font-display text-sm font-semibold text-paper shadow-card max-sm:static max-sm:size-9 max-sm:text-xs">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div className="pt-1.5 max-sm:pt-1">
-                <h3 className="font-display text-xl font-medium tracking-tight max-sm:text-lg">
+              <div className="pt-1.5 max-sm:w-full max-sm:pt-0">
+                <h3 className="font-display text-xl font-medium tracking-tight max-sm:text-base max-sm:leading-snug">
                   {step.title}
                 </h3>
-                <p className="mt-2 leading-relaxed text-ink/65 max-sm:mt-1.5 max-sm:text-sm">{step.description}</p>
+                <p className="mt-2 leading-relaxed text-ink/65 max-sm:mt-1 max-sm:text-xs max-sm:leading-relaxed">{step.description}</p>
               </div>
             </motion.li>
           ))}

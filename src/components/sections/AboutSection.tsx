@@ -57,16 +57,16 @@ export function AboutSection() {
                 }
                 lead="Twisttex International exists to make fabric the strongest part of your product — not the riskiest. We work between buyers and mills with one accountability: what was approved is what ships."
               />
-              <RevealGroup className="mt-9 space-y-6 max-sm:mt-7 max-sm:space-y-5">
-                {aboutPoints.map((point) => (
+              <RevealGroup className="mt-9 space-y-6 max-sm:mt-7 max-sm:grid max-sm:grid-cols-2 max-sm:gap-2.5 max-sm:space-y-0">
+                {aboutPoints.map((point, index) => (
                   <RevealItem
                     key={point.id}
-                    className="border-l-2 border-sand pl-5"
+                    className={`border-l-2 border-sand pl-5 max-sm:rounded-lg max-sm:border max-sm:border-ink/10 max-sm:bg-white/70 max-sm:p-3 max-sm:shadow-sm${index === aboutPoints.length - 1 ? " max-sm:col-span-2" : ""}`}
                   >
-                    <h3 className="text-sm font-bold tracking-wide">
+                    <h3 className="text-sm font-bold tracking-wide max-sm:text-[13px] max-sm:leading-snug">
                       {point.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink/65">
+                    <p className="mt-1 text-sm leading-relaxed text-ink/65 max-sm:text-[11px] max-sm:leading-snug">
                       {point.description}
                     </p>
                   </RevealItem>

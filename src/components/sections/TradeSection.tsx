@@ -124,7 +124,7 @@ export function TradeSection() {
             <div
               role="list"
               aria-label="Three-stage supply route"
-              className="mt-7 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-stretch sm:gap-2 max-sm:mt-5 max-sm:gap-2.5"
+              className="mt-7 grid grid-cols-2 gap-3 sm:mt-7 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-stretch sm:gap-2 max-sm:mt-5 max-sm:gap-2.5"
             >
               {content.logisticsRoute.map((stage, index) => {
                 const StageIcon = routeIcons[index % routeIcons.length] ?? Truck;
@@ -132,23 +132,23 @@ export function TradeSection() {
                   <Fragment key={stage.id}>
                     <div
                       role="listitem"
-                      className="min-w-0 rounded-lg border border-ink/10 bg-parchment/70 p-4 sm:p-3 lg:p-4 max-sm:p-3.5"
+                      className={`min-w-0 rounded-lg border border-ink/10 bg-parchment/70 p-4 sm:p-3 lg:p-4 max-sm:p-3${index === content.logisticsRoute.length - 1 ? " max-sm:col-span-2" : ""}`}
                     >
                       <div className="flex items-center gap-2 text-clay">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white">
-                          <StageIcon className="size-4" strokeWidth={1.8} />
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white max-sm:size-8">
+                          <StageIcon className="size-4 max-sm:size-3.5" strokeWidth={1.8} />
                         </span>
                         <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">
                           Stage {String(index + 1).padStart(2, "0")}
                         </span>
                       </div>
-                      <p className="mt-3 text-xs font-bold tracking-wide text-clay">
+                      <p className="mt-3 text-xs font-bold tracking-wide text-clay max-sm:mt-2 max-sm:text-[10px]">
                         {stage.location}
                       </p>
-                      <h4 className="mt-1 text-sm font-bold text-ink">
+                      <h4 className="mt-1 text-sm font-bold text-ink max-sm:text-[13px] max-sm:leading-snug">
                         {stage.title}
                       </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-ink/65">
+                      <p className="mt-2 text-xs leading-relaxed text-ink/65 max-sm:mt-1 max-sm:text-[11px] max-sm:leading-snug">
                         {stage.description}
                       </p>
                     </div>
@@ -156,7 +156,7 @@ export function TradeSection() {
                       <span
                         key={`${stage.id}-connector`}
                         aria-hidden="true"
-                        className="mx-auto flex items-center justify-center text-clay sm:mx-0"
+                        className="mx-auto flex items-center justify-center text-clay max-sm:hidden sm:mx-0"
                       >
                         <ArrowRight className="size-4 rotate-90 sm:rotate-0" />
                       </span>
@@ -203,7 +203,7 @@ export function TradeSection() {
                     Minimums are confirmed for each fabric and colour.
                   </p>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2 max-sm:gap-2.5">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   {orderMinimums.map((minimum) => (
                     <div
                       key={minimum.id}

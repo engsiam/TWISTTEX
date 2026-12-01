@@ -403,11 +403,14 @@ export function GlobalReachCard() {
               lead={`${sourcingOrigins.headline}. Hover a marker to explore the indicative regions. Shipment documentation, carriage and delivery are shown in the Trade route.`}
             />
 
-            <RevealGroup className="mt-10 grid gap-8 sm:grid-cols-3 max-sm:mt-8 max-sm:gap-5">
-              {globalReadiness.map((point) => (
-                <RevealItem key={point.id} className="border-t border-paper/15 pt-5">
-                  <h3 className="text-sm font-bold tracking-wide">{point.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-mist">{point.description}</p>
+            <RevealGroup className="mt-10 grid gap-8 sm:grid-cols-3 max-sm:mt-8 max-sm:grid-cols-2 max-sm:gap-2.5">
+              {globalReadiness.map((point, index) => (
+                <RevealItem
+                  key={point.id}
+                  className={`border-t border-paper/15 pt-5 max-sm:rounded-lg max-sm:border max-sm:border-paper/15 max-sm:bg-paper/[0.05] max-sm:p-3${index === globalReadiness.length - 1 ? " max-sm:col-span-2" : ""}`}
+                >
+                  <h3 className="text-sm font-bold tracking-wide max-sm:text-[13px] max-sm:leading-snug">{point.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mist max-sm:mt-1 max-sm:text-[11px] max-sm:leading-snug">{point.description}</p>
                 </RevealItem>
               ))}
             </RevealGroup>

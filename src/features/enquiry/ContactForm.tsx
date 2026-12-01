@@ -28,9 +28,9 @@ const EMPTY_FORM: EnquiryFormData = {
 };
 
 const inputClasses =
-  "w-full rounded-lg border border-ink/15 bg-paper/60 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink/40 transition-colors focus:border-clay focus:bg-white focus:outline-none sm:text-[15px]";
+  "w-full rounded-lg border border-ink/15 bg-paper/60 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink/40 transition-colors focus:border-clay focus:bg-white focus:outline-none sm:text-[15px] max-sm:px-2.5 max-sm:py-2.5 max-sm:text-[13px]";
 
-const labelClasses = "mb-2 block text-[13px] leading-snug font-bold tracking-wide text-ink";
+const labelClasses = "mb-2 block text-[13px] leading-snug font-bold tracking-wide text-ink max-sm:mb-1.5 max-sm:text-[11px]";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -198,7 +198,7 @@ export function ContactForm() {
           Tell us what you need.
         </h3>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 max-sm:gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5">
         <div>
           <label htmlFor="enquiry-name" className={labelClasses}>
             Name <span aria-hidden="true" className="text-clay">*</span>
@@ -326,8 +326,8 @@ export function ContactForm() {
           <FieldError id="enquiry-category-error" message={visibleErrors.category} />
         </div>
 
-        <div className="sm:col-span-2">
-          <div className="grid gap-5 sm:grid-cols-2 max-sm:gap-4">
+        <div className="col-span-2">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5">
             <div>
               <label htmlFor="enquiry-mcq" className={labelClasses}>
                 MCQ <span className="font-normal text-ink/50">(minimum colour quantity)</span>
@@ -371,7 +371,7 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="mt-4 grid gap-5 sm:grid-cols-2 sm:items-end max-sm:gap-4">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-5 sm:items-end">
             <div>
               <label htmlFor="enquiry-quantity-unit" className={labelClasses}>
                 Unit for MCQ and MOQ
@@ -392,13 +392,13 @@ export function ContactForm() {
               </select>
               <FieldError id="enquiry-quantity-unit-error" message={visibleErrors.quantityUnit} />
             </div>
-            <p id="enquiry-quantity-hint" className="pb-3 text-xs leading-relaxed text-ink/50">
+            <p id="enquiry-quantity-hint" className="col-span-2 pb-3 text-xs leading-relaxed text-ink/50 max-sm:pb-0">
               Add MCQ, MOQ, or both. Use kilograms or yards for the quantities.
             </p>
           </div>
         </div>
 
-        <div className="sm:col-span-2">
+        <div className="col-span-2">
           <label htmlFor="enquiry-message" className={labelClasses}>
             Fabric Requirement <span aria-hidden="true" className="text-clay">*</span>
           </label>
@@ -406,7 +406,7 @@ export function ContactForm() {
             id="enquiry-message"
             name="message"
             required
-            rows={5}
+            rows={4}
             maxLength={ENQUIRY_LIMITS.message.max}
             value={form.message}
             onChange={(event) => setField("message")(event.target.value)}
