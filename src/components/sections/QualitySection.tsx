@@ -27,7 +27,6 @@ function CertificationLogo({ mark }: { mark: CertificationMark }) {
       src={mark.logoSrc}
       alt=""
       aria-hidden="true"
-      loading="lazy"
       onError={() => setImageFailed(true)}
       width={64}
       height={64}
@@ -41,10 +40,10 @@ export function QualitySection() {
   return (
     <section
       id="quality"
-      className="bg-paper py-24 sm:py-32 max-sm:py-14"
+      className="bg-paper"
       aria-labelledby="quality-heading"
     >
-      <Container>
+      <Container className="section-padding">
         <div className="grid items-start gap-16 lg:grid-cols-12 lg:gap-12 max-sm:gap-10">
           <div className="lg:col-span-6">
             <SectionHeading
@@ -82,7 +81,7 @@ export function QualitySection() {
           <div className="lg:col-span-6">
             <RevealGroup className="relative lg:pl-8">
               <RevealItem className="overflow-hidden rounded-xl shadow-card">
-                <Parallax distance={60}>
+                <Parallax distance={0}>
                   <figure>
                     {/* Real-photo slot: /public/images/mill-greige-rolls.jpg (client to share) */}
                     <EditableImage
@@ -99,7 +98,7 @@ export function QualitySection() {
                 </Parallax>
               </RevealItem>
 
-              <RevealItem className="relative z-10 -mt-14 ml-auto w-[88%] sm:w-[78%] max-sm:-mt-10">
+              <RevealItem className="relative mt-4 ml-auto w-[88%] sm:w-[78%]">
                 <div className="rounded-xl border border-ink/10 bg-white p-6 shadow-panel sm:p-7 max-sm:p-5">
                   <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-4">
                     <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-ink">
@@ -133,7 +132,7 @@ export function QualitySection() {
       </Container>
 
       {/* Full-width certification showcase */}
-      <div className="border-t border-ink/10 bg-parchment/55 py-16 sm:py-20 max-sm:py-10">
+      <div className="border-t border-ink/10 bg-parchment/55 section-padding">
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div>
@@ -147,21 +146,31 @@ export function QualitySection() {
             </p>
           </div>
 
-          <RevealGroup className="mt-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 sm:gap-4 max-sm:mt-6">
-            {content.certifications.map((mark) => (
-              <RevealItem
-                key={mark.id}
-                className="certification-logo-tile flex min-h-32 flex-col items-center justify-center rounded-xl border border-ink/10 bg-white px-3 py-4 text-center shadow-sm sm:min-h-36 sm:px-5 max-sm:min-h-24 max-sm:py-3"
-              >
-                <div className="certification-logo-art flex h-16 w-full items-center justify-center sm:h-[4.5rem] max-sm:h-12">
-                  <CertificationLogo mark={mark} />
+          <div className="marquee-fade relative mt-8 w-full overflow-hidden max-sm:mt-6" aria-label="Certification marks">
+            <div className="certification-marquee flex w-max">
+              {[0, 1, 2].map((copy) => (
+                <div
+                  key={copy}
+                  className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4"
+                  aria-hidden={copy > 0}
+                >
+                  {content.certifications.map((mark) => (
+                    <div
+                      key={`${copy}-${mark.id}`}
+                      className="certification-logo-tile flex min-h-32 w-36 shrink-0 flex-col items-center justify-center rounded-xl border border-ink/10 bg-white px-3 py-4 text-center shadow-sm sm:w-52 sm:min-h-36 sm:px-5 max-sm:w-32 max-sm:min-h-24 max-sm:py-3"
+                    >
+                      <div className="certification-logo-art flex h-16 w-full items-center justify-center sm:h-[4.5rem] max-sm:h-12">
+                        <CertificationLogo mark={mark} />
+                      </div>
+                      <span className="mt-2 text-[11px] font-semibold leading-snug text-ink/65">
+                        {mark.name}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <span className="mt-2 text-[11px] font-semibold leading-snug text-ink/65">
-                  {mark.name}
-                </span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+              ))}
+            </div>
+          </div>
         </Container>
       </div>
     </section>

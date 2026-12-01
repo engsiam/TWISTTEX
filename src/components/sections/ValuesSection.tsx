@@ -6,7 +6,7 @@ import { values } from "../../data/capabilities";
 export function ValuesSection() {
   return (
     <section
-      className="bg-parchment py-24 sm:py-32"
+      className="bg-parchment section-padding"
       aria-labelledby="values-heading"
     >
       <Container>

@@ -6,7 +6,7 @@ import { trustPoints } from "../../data/capabilities";
 export function TrustStripSection() {
   return (
     <section aria-label="Capability highlights" className="border-b border-ink/10 bg-paper">
-      <Container className="py-14 sm:py-16 max-sm:py-10">
+      <Container className="section-padding">
         <motion.dl
           variants={staggerParent(0.1)}
           initial="hidden"

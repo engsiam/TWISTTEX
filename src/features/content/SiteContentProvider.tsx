@@ -168,11 +168,19 @@ export function normalizeSiteContent(value: unknown): SiteContent {
     const top = typeof item.top === "number" && Number.isFinite(item.top)
       ? Math.min(85, Math.max(15, item.top))
       : fallback.top;
+    const lat = typeof item.lat === "number" && Number.isFinite(item.lat)
+      ? item.lat
+      : fallback.lat;
+    const lon = typeof item.lon === "number" && Number.isFinite(item.lon)
+      ? item.lon
+      : fallback.lon;
     return {
       id: readString(item.id, "").trim() || `region-${index + 1}`,
       name,
       left,
       top,
+      ...(typeof lat === "number" ? { lat } : {}),
+      ...(typeof lon === "number" ? { lon } : {}),
     };
   });
 

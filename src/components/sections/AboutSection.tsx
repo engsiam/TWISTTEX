@@ -37,7 +37,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="bg-paper py-24 sm:py-32 max-sm:py-14"
+      className="bg-paper section-padding"
       aria-labelledby="about-heading"
     >
       <Container>

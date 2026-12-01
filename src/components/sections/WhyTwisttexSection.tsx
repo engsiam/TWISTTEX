@@ -8,7 +8,7 @@ export function WhyTwisttexSection() {
   return (
     <section
       id="why-twisttex"
-      className="bg-paper py-24 sm:py-32 max-sm:py-14"
+      className="bg-paper section-padding"
       aria-labelledby="why-heading"
     >
       <Container>

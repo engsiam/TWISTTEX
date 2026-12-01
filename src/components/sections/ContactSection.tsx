@@ -11,7 +11,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-paper py-20 sm:py-28 max-sm:py-14"
+      className="bg-paper section-padding"
       aria-labelledby="contact-heading"
     >
       <Container>

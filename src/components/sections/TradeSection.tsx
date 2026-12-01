@@ -25,7 +25,7 @@ export function TradeSection() {
   return (
     <section
       id="trade"
-      className="bg-paper py-24 sm:py-32 max-sm:py-14"
+      className="bg-paper section-padding"
       aria-labelledby="trade-heading"
     >
       <Container>

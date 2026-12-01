@@ -25,7 +25,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Lenis handles smooth scrolling; native smooth scroll would fight it. */
+  scroll-behavior: auto;
   scroll-padding-top: 6rem;
 }
 
@@ -38,6 +39,16 @@ html {
 body {
   @apply bg-paper font-sans text-ink antialiased;
   text-rendering: optimizeLegibility;
+}
+
+.section-padding {
+  padding-block: 1.75rem;
+}
+
+@media (min-width: 40rem) {
+  .section-padding {
+    padding-block: 2.5rem;
+  }
 }
 
 ::selection {
@@ -117,6 +128,42 @@ body {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .buyer-logo-tile:hover .buyer-logo-art {
     animation: buyer-logo-dance 700ms ease-in-out;
+  }
+}
+
+@keyframes certification-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.certification-marquee {
+  animation: certification-marquee 54s linear infinite;
+  will-change: transform;
+}
+
+.certification-marquee:hover,
+.certification-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certification-marquee {
+    animation: none;
+  }
+
+  .marquee-fade {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
   }
 }
 

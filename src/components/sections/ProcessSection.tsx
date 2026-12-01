@@ -51,7 +51,7 @@ export function ProcessSection() {
     <section
       ref={sectionRef}
       id="process"
-      className="bg-parchment py-24 sm:py-32 max-sm:py-14"
+      className="bg-parchment section-padding"
       aria-labelledby="process-heading"
     >
       <Container>

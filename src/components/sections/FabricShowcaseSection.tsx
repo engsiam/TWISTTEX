@@ -99,10 +99,10 @@ function ShowcaseCard({
           {swatch.note}
         </p>
 
-        <span className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-mist/80 transition-colors duration-300 group-hover:text-clay-soft">
+        {/* <span className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-mist/80 transition-colors duration-300 group-hover:text-clay-soft">
           Swatch details
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
-        </span>
+        </span> */}
       </div>
     </article>
   );
@@ -110,18 +110,70 @@ function ShowcaseCard({
 
 /* ── Progress rail: index left · line centre · total right ─────────── */
 
+function ProgressSegment({
+  progress,
+  index,
+  segmentCount,
+}: {
+  progress: MotionValue<number>;
+  index: number;
+  segmentCount: number;
+}) {
+  const fill = useTransform(
+    progress,
+    [index / segmentCount, (index + 1) / segmentCount],
+    [0, 1]
+  );
+
+  return (
+    <div className="relative h-px flex-1 bg-paper/12">
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleX: fill }}
+        className="absolute inset-0 block origin-left bg-gradient-to-r from-clay to-clay-soft"
+      />
+    </div>
+  );
+}
+
+function ProgressStop({
+  progress,
+  index,
+  total,
+}: {
+  progress: MotionValue<number>;
+  index: number;
+  total: number;
+}) {
+  const threshold = index / Math.max(total - 1, 1);
+  const scale = useTransform(progress, (value: number) =>
+    value >= threshold ? 1.2 : 0.8
+  );
+  const opacity = useTransform(progress, (value: number) =>
+    value >= threshold ? 1 : 0.55
+  );
+
+  return (
+    <motion.span
+      aria-hidden="true"
+      style={{ left: `${threshold * 100}%`, scale, opacity }}
+      className="absolute top-1/2 z-10 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-clay-soft bg-night"
+    />
+  );
+}
+
 function ProgressRail({ progress, total }: { progress: MotionValue<number>; total: number }) {
-  const fillWidth = useTransform(progress, [0, 1], ["0%", "100%"]);
   const markerLeft = useTransform(
     progress,
     [0, 1],
     ["0%", "calc(100% - 1.5rem)"]
   );
+  const segmentCount = Math.max(total - 1, 1);
   const chapter = useTransform(progress, (value: number) =>
     pad(
       Math.min(
         total,
-        Math.max(1, Math.round(value * (total - 1)) + 1)
+        Math.max(1, Math.floor(value * Math.max(total - 1, 0)) + 1)
       )
     )
   );
@@ -131,15 +183,29 @@ function ProgressRail({ progress, total }: { progress: MotionValue<number>; tota
       <div className="w-10 font-display text-sm font-bold tabular-nums text-clay-soft">
         <motion.span>{chapter}</motion.span>
       </div>
-      <div className="relative h-px flex-1 bg-paper/12">
-        <motion.div
-          style={{ width: fillWidth }}
-          className="absolute inset-y-0 left-0 origin-left bg-gradient-to-r from-clay to-clay-soft"
-        />
+      <div className="relative flex h-4 flex-1 items-center">
+        <div className="absolute inset-x-0 top-1/2 z-0 flex -translate-y-1/2">
+          {Array.from({ length: segmentCount }, (_, index) => (
+            <ProgressSegment
+              key={index}
+              progress={progress}
+              index={index}
+              segmentCount={segmentCount}
+            />
+          ))}
+        </div>
+        {Array.from({ length: total }, (_, index) => (
+          <ProgressStop
+            key={index}
+            progress={progress}
+            index={index}
+            total={total}
+          />
+        ))}
         <motion.span
           style={{ left: markerLeft }}
           aria-hidden="true"
-          className="absolute -top-2 text-clay-soft"
+          className="absolute top-1/2 z-20 -translate-y-1/2 text-clay-soft"
         >
           <ArrowRight className="h-4 w-4" />
         </motion.span>
@@ -275,7 +341,7 @@ export function FabricShowcaseSection() {
 
             {/* Progress rail — 01 ·——· 06 */}
             <div
-              className={`relative mt-10 max-w-3xl ${STAGE_INSET} pr-8 [@media(max-height:800px)]:mt-6`}
+              className={`relative mt-10 w-full ${STAGE_INSET} pr-8 [@media(max-height:800px)]:mt-6`}
             >
               <ProgressRail progress={smoothProgress} total={showcaseSwatches.length} />
             </div>
@@ -289,7 +355,7 @@ export function FabricShowcaseSection() {
   return (
     <section
       id="showcase"
-      className="relative bg-night py-20 text-paper sm:py-28 max-sm:py-14"
+      className="relative bg-night text-paper section-padding"
       aria-labelledby="showcase-heading-mobile"
     >
       <Container>

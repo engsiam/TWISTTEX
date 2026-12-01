@@ -30,6 +30,9 @@ export interface SourcingRegion {
   name: string;
   left: number;
   top: number;
+  /** Real-world position used by the globe projection. */
+  lat?: number;
+  lon?: number;
 }
 
 export interface SampleMinimumReference {
@@ -61,10 +64,10 @@ export const sourcingOrigins = {
   headline: "Fabric sourced from mill regions across China",
   note: "Indicative points only. Exact provinces and mill locations are confirmed for each programme.",
   regions: [
-    { id: "jiangsu", name: "Jiangsu", left: 68, top: 39 },
-    { id: "zhejiang", name: "Zhejiang", left: 71, top: 49 },
-    { id: "guangdong", name: "Guangdong", left: 65, top: 66 },
-    { id: "shandong", name: "Shandong", left: 72, top: 31 },
+    { id: "jiangsu", name: "Jiangsu", left: 68, top: 39, lat: 33, lon: 119 },
+    { id: "zhejiang", name: "Zhejiang", left: 71, top: 49, lat: 29, lon: 120 },
+    { id: "guangdong", name: "Guangdong", left: 65, top: 66, lat: 23, lon: 113 },
+    { id: "shandong", name: "Shandong", left: 72, top: 31, lat: 36, lon: 118 },
   ] satisfies SourcingRegion[],
   regionsPending: true,
 };
